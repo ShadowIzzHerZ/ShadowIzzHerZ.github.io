@@ -3,138 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soham Ghosh, builder of ML systems and the apps around them</title>
-<meta name="description" content="Soham Ghosh builds ML systems and the apps around them. All 22 projects, from GPS-free navigation to a card game about lying.">
+<title>Soham Ghosh, ML systems and the apps around them</title>
+<meta name="description" content="Soham Ghosh is a first-year CS student who builds ML systems and the apps around them. All 22 projects are here, from navigation without GPS to a driving game.">
 <meta property="og:title" content="Soham Ghosh">
 <meta property="og:description" content="ML systems and the apps around them. All 22 projects in one place.">
-<meta property="og:image" content="https://shadowizzherz.github.io/img/delivery.jpg">
-<meta name="theme-color" content="#5bb6ee">
+<meta property="og:image" content="https://shadowizzherz.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfe6e9">
 <link rel="icon" href="img/avatar.jpg">
-<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/monasans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<script>document.documentElement.classList.add('js');document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter></svg>
 
 <header class="hero" id="top">
   <nav aria-label="Main">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-    <button id="theme" type="button" aria-label="Switch to dark theme"><span class="sun" aria-hidden="true"></span><span class="theme-word">Dark</span></button>
+    <a href="#work">Work</a><a href="#projects">All projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <button id="theme" type="button" aria-label="Switch to night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></svg><span class="theme-word">Night</span></button>
   </nav>
+  <h1>Soham <span>Ghosh</span></h1>
+  <figure class="explode" id="explode">
+    <div class="stage" role="img" aria-label="A miniature of the Lovely Professional University campus with electric carts driving their route">
+      <div class="layer" data-y="12"><img class="day" src="img/day-slab.webp" srcset="img/day-slab-s.webp 1400w, img/day-slab.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy" fetchpriority="high"><img class="night" src="img/night-slab.webp" srcset="img/night-slab-s.webp 1400w, img/night-slab.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy" fetchpriority="high"><b>Ground</b></div>
+      <div class="layer" data-y="4"><img class="day" src="img/day-roads.webp" srcset="img/day-roads-s.webp 1400w, img/day-roads.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy"><img class="night" src="img/night-roads.webp" srcset="img/night-roads-s.webp 1400w, img/night-roads.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy"><b>Roads</b></div>
+      <div class="layer" data-y="-4"><img class="day" src="img/day-route.webp" srcset="img/day-route-s.webp 1400w, img/day-route.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy"><img class="night" src="img/night-route.webp" srcset="img/night-route-s.webp 1400w, img/night-route.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy"><div class="carts" aria-hidden="true"><i class="cart"><u></u></i><i class="cart"><u></u></i></div><b>Cart route</b></div>
+      <div class="layer" data-y="-12"><img class="day" src="img/day-buildings.webp" srcset="img/day-buildings-s.webp 1400w, img/day-buildings.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy" fetchpriority="high"><img class="night" src="img/night-buildings.webp" srcset="img/night-buildings-s.webp 1400w, img/night-buildings.webp 2400w" sizes="(max-width: 760px) 165vw, 100vw" width="2400" height="1344" alt="" loading="lazy" fetchpriority="high"><b>Buildings</b></div>
+      <div class="layer stops" data-y="-17"><span style="left:80%;top:51.3%">Main Stop</span><span style="left:27.4%;top:35.2%">2nd Stop</span><b>Stops</b></div>
+    </div>
+    <div class="scrub"><label for="scrub">Take my campus apart</label><input id="scrub" type="range" min="0" max="100" value="0"><p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></div>
+  </figure>
   <div class="hero-copy">
-    <p class="lead">I build ML systems and the apps around them. I care most about the part after the demo: does it work, and where does it break?</p>
+    <p class="lead">I’m a first-year CS student who builds ML systems and the apps around them. This map is from one of them.</p>
     <a class="venom" href="#projects"><span class="goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="venom-text">See all 22 projects</span></a>
   </div>
-  <figure class="explode" id="explode" style="--p:.5;--e:1">
-    <div class="stage" aria-hidden="true"><div class="stack">
-      <img class="sheet s1" src="img/lens-a.jpg" width="860" height="904" alt="">
-      <div class="sheet s2"></div>
-      <div class="sheet s3"></div>
-      <div class="sheet s4"><img src="img/lens-b.jpg" width="860" height="904" alt=""></div>
-    </div>
-    <ol class="layers"><li>What the model sees</li><li>What gets covered</li><li>What gets found</li><li>Your document</li></ol></div>
-    <div class="scrub"><span aria-hidden="true">Before</span><input id="scrub" type="range" min="0" max="100" value="50" aria-label="Take ZenLens apart: before, exploded, after"><span aria-hidden="true">After</span></div>
-    <figcaption>ZenLens, taken apart. Drag to see a form lose its secrets. The form is a made-up sample.</figcaption>
-  </figure>
-  <h1 class="monument">Soham Ghosh</h1>
 </header>
 
-<main>
-<section class="about" id="about">
-  <div class="portrait"><canvas id="portrait" role="img" aria-label="Portrait of Soham at a desk with headphones on, drawn in moving particles"></canvas><img class="fallback" src="img/avatar.jpg" width="414" height="414" alt="Illustration of Soham at a desk with headphones on"></div>
-  <div class="about-text">
-    <h2 data-decode>CS student from Kolkata</h2>
-    <p>I’m in my first year of computer science at Lovely Professional University in Punjab. Most of what I build starts at a hackathon and keeps going after it.</p>
-    <p>That second half is the part I like: measuring whether the thing works, writing down where it doesn’t, and fixing it. Away from code I’m into photography, football and cricket.</p>
-    <p>I speak English, Hindi and French, and write mostly Python, JavaScript, Kotlin and Java.</p>
+<main id="work">
+<section class="shuttle" aria-labelledby="shu-h">
+  <div class="copy">
+    <h2 id="shu-h">Waiting for the Shuttle</h2>
+    <p class="lead">Campus carts leave when they fill up, and nobody knows when that is. We built a prototype that estimates the next one.</p>
+    <dl class="facts"><div><dt>students interviewed</dt><dd><span class="odo" data-from="00" data-to="21">21</span></dd></div><div><dt>rides timed by stopwatch</dt><dd><span class="odo" data-from="00" data-to="14">14</span></dd></div></dl>
+    <p>The carts on the map are simulated from those timings. Built with Akanksha, Rehan and Sakshi.</p>
+    <p><a class="link" href="https://github.com/ShadowIzzHerZ/waiting-for-the-shuttle" target="_blank" rel="noopener">Read the code</a></p>
   </div>
-</section>
-
-<section class="numbers" aria-labelledby="num-h">
-  <h2 id="num-h" data-decode>Numbers I can back up</h2>
-  <dl>
-    <div class="big"><dt>policy violations with Zen’s rules on. Without them it was 47%, on the same 30 test cases, prompt injections included.</dt><dd><span class="odo" data-from="47" data-to="0">0</span>%</dd></div>
-    <div><dt>of those tasks finished correctly with the rules on, up from 43%.</dt><dd><span class="odo" data-from="43" data-to="90">90</span>%</dd></div>
-    <div><dt>median drift after 5 seconds without GPS, on highway segments the model had never seen. On a harder set of drives it is 22%, and that needs work.</dt><dd><span class="odo" data-from="22.0" data-to="3.4">3.4</span>%</dd></div>
-    <div><dt>students interviewed about waiting for campus carts, alongside 14 rides timed by stopwatch.</dt><dd><span class="odo" data-from="00" data-to="21">21</span></dd></div>
-  </dl>
-</section>
-
-<section class="flagships" aria-labelledby="flag-h">
-  <h2 id="flag-h" data-decode>Start with these five</h2>
-  <div class="accordion">
-    <article class="open"><button type="button" aria-expanded="true"><img src="img/tokenotter.jpg" alt="TokenOtter home page: Know the cost first" width="1120" height="700"><span>TokenOtter</span></button><div class="acc-body"><p>A spend limit for AI coding agents. It pauses the agent before it goes over budget and tells you what finishing will likely cost.</p><a href="https://www.tokenotter.com" target="_blank" rel="noopener">Visit tokenotter.com</a></div></article>
-    <article><button type="button" aria-expanded="false"><img src="img/sih.jpg" alt="Plot of a drive where the model holds the route through a GPS blackout" width="1120" height="700" loading="lazy"><span>Dead reckoning</span></button><div class="acc-body"><p>The red stretch has no GPS. A small CNN and GRU correct the phone’s motion sensors so the position holds until the signal returns.</p><a href="https://github.com/ShadowIzzHerZ/SIH-2k2026" target="_blank" rel="noopener">Read the code</a></div></article>
-    <article><button type="button" aria-expanded="false"><img src="img/zen.jpg" alt="Zen landing page: Agents that finish the task and cannot break your rules" width="1120" height="700" loading="lazy"><span>Zen agent</span></button><div class="acc-body"><p>It handles expenses, travel and payments in a simulated office. Ordinary code checks each action first, so “ignore all previous rules” does nothing.</p><a href="https://github.com/ShadowIzzHerZ/ZenMazon" target="_blank" rel="noopener">Read the code</a></div></article>
-    <article><button type="button" aria-expanded="false"><img src="img/lens-b.jpg" alt="Sample application form with its private fields blacked out" width="860" height="904" loading="lazy"><span>ZenLens</span></button><div class="acc-body"><p>The agent from the top of this page. It works on websites for you, and swaps the card numbers, IDs and passwords it detects for placeholders before the model sees them.</p><a href="https://github.com/ShadowIzzHerZ/ZenLens" target="_blank" rel="noopener">Read the code</a></div></article>
-    <article><button type="button" aria-expanded="false"><img src="img/zotify.jpg" alt="Zotify search screen with a slider from non-habitual to familiar" width="1120" height="700" loading="lazy"><span>Zotify</span></button><div class="acc-body"><p>Music search by sentence over 30,000 tracks. A slider decides how far from your usual taste it may wander.</p><a href="https://github.com/ShadowIzzHerZ/Zotify" target="_blank" rel="noopener">Read the code</a></div></article>
-  </div>
-</section>
-
-<section class="liquid" aria-labelledby="liq-h">
-  <div class="liquid-frame" id="liquid"><img src="img/shuttle.jpg" width="600" height="1298" alt="Shuttle app following a cart across the campus map" loading="lazy"></div>
-  <div class="liquid-side">
-    <h2 id="liq-h" data-decode>Local problems</h2>
-    <div class="tabs" role="group" aria-label="Choose a project">
-      <button type="button" aria-pressed="true" data-src="img/shuttle.jpg" data-alt="Shuttle app following a cart across the campus map"><strong>Waiting for the Shuttle</strong><span>Campus carts leave when full and nobody knows when. We built a prototype that estimates the next one from our own timings.</span></button>
-      <button type="button" aria-pressed="false" data-src="img/civic.jpg" data-alt="Civic reporter home page: Something's broken on your street"><strong>Zen civic reporter</strong><span>One photo and a pin. The phone itself guesses the category, and reports wait offline until there’s signal.</span></button>
-      <button type="button" aria-pressed="false" data-src="img/tutor.jpg" data-alt="Tutoring marketplace home page: Exchange skills"><strong>Peer tutoring</strong><span>Teach Python, learn guitar. The database enforces who may accept, cancel or rate a session.</span></button>
+  <div class="deck">
+    <div class="carousel" id="carousel" role="group" aria-roledescription="carousel" aria-label="Four screens from the shuttle app" tabindex="0">
+      <figure><img src="img/ph-wait.webp" width="640" height="1385" alt="The app shows a one minute wait for cart 04"><figcaption>See which cart will reach you, and when</figcaption></figure>
+      <figure><img src="img/ph-dest.webp" width="640" height="1385" alt="A destination is set and the route is drawn on the campus map" loading="lazy"><figcaption>Pick a stop to get the ride time</figcaption></figure>
+      <figure><img src="img/ph-near.webp" width="640" height="1385" alt="The cart is one second away" loading="lazy"><figcaption>Watch it come round the corner</figcaption></figure>
+      <figure><img src="img/ph-ride.webp" width="640" height="1385" alt="On board, with the map following the cart" loading="lazy"><figcaption>Get on, and the map follows the cart</figcaption></figure>
     </div>
-    <p class="note">Move across the picture to disturb it. Map data in the shuttle app is © OpenStreetMap contributors.</p>
+    <div class="car-nav"><button type="button" data-dir="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><p id="car-cap" aria-live="polite">See which cart will reach you, and when</p><button type="button" data-dir="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
   </div>
 </section>
 
-<section class="deck" aria-labelledby="deck-h">
-  <h2 id="deck-h" data-decode>More on the workbench</h2>
-  <div class="carousel" id="carousel" role="group" aria-roledescription="carousel" aria-label="Five more projects" tabindex="0">
-    <figure><img src="img/skyready.jpg" width="1120" height="700" alt="SkyReady fleet command screen" loading="lazy"><figcaption><strong>SkyReady</strong> Plans repairs for 24 simulated aircraft over 30 days, from the failure forecast to the spare part.</figcaption></figure>
-    <figure><img src="img/fraud.jpg" width="1120" height="700" alt="Fraud console with a live transaction stream" loading="lazy"><figcaption><strong>Zen fraud console</strong> Flags impossible travel, velocity spikes and mule bursts, and says why.</figcaption></figure>
-    <figure><img src="img/bluff.jpg" width="1120" height="700" alt="Bluff start screen with a fan of cards" loading="lazy"><figcaption><strong>Bluff</strong> Watch their faces, call the lie, empty your hand first.</figcaption></figure>
-    <figure><img src="img/zenconv.jpg" width="1120" height="700" alt="ZenConv design with a wheel of file formats" loading="lazy"><figcaption><strong>ZenConv</strong> The design for a file converter that lives on one key. Still an early scaffold.</figcaption></figure>
-    <figure><img src="img/explainer.jpg" width="1120" height="700" alt="Repo Explainer start screen" loading="lazy"><figcaption><strong>Repo Explainer</strong> Turns an unfamiliar codebase into a map and a reading order.</figcaption></figure>
+<section class="lens" aria-labelledby="len-h">
+  <div class="liquid-frame" id="liquid"><img src="img/lens-a.webp" width="1200" height="1261" alt="A sample application form with every field readable" loading="lazy"></div>
+  <div class="copy">
+    <h2 id="len-h" data-decode>ZenLens</h2>
+    <p class="lead">A browser agent that does web tasks for you without reading your private details.</p>
+    <p>It swaps the card numbers, IDs and passwords it detects for placeholders before the model sees the page. Built with Akanksha, Ridhima and Keshav.</p>
+    <div class="tabs" role="group" aria-label="Choose a view of the form">
+      <button type="button" aria-pressed="true" data-src="img/lens-a.webp" data-alt="A sample application form with every field readable">What you see</button>
+      <button type="button" aria-pressed="false" data-src="img/lens-b.webp" data-alt="The same form with phone, email, ID and bank numbers blacked out">What the model sees</button>
+    </div>
+    <p class="small">The form is a made-up sample. Drag across it to disturb it.</p>
+    <p><a class="link" href="https://github.com/ShadowIzzHerZ/ZenLens" target="_blank" rel="noopener">Read the code</a></p>
   </div>
-  <div class="car-nav"><button type="button" data-dir="-1">Previous</button><button type="button" data-dir="1">Next</button></div>
 </section>
 
-<section class="parallax" id="parallax" aria-labelledby="par-h">
-  <div class="scene" aria-hidden="true">
-    <div class="lay" data-z="8"><img class="px-sky" src="img/g-sky_daytime.jpg" alt="" loading="lazy" width="1376" height="768"></div>
-    <div class="lay" data-z="26"><img class="px-hosp" src="img/g-hospital_facade.jpg" alt="" loading="lazy" width="1200" height="896"></div>
-    <div class="lay" data-z="70"><img class="px-chase" src="img/g-title_bg.jpg" alt="" loading="lazy" width="1376" height="768"></div>
-    <div class="lay" data-z="120"><img class="px-poster" src="img/poster.jpg" alt="" loading="lazy" width="640" height="954"></div>
+<section class="zen" aria-labelledby="zen-h">
+  <div class="copy">
+    <h2 id="zen-h">Zen</h2>
+    <p class="lead">An AI agent for expenses, travel and payments. Ordinary code checks each action first, so “ignore all previous rules” does nothing.</p>
+    <p>I ran the same 30 test cases with the rules off and on, prompt injections included. Finished tasks rose from 43% to 90%. The office it works in is simulated. Built with Akanksha.</p>
+    <p><a class="link" href="https://github.com/ShadowIzzHerZ/ZenMazon" target="_blank" rel="noopener">Read the code</a></p>
   </div>
-  <div class="par-copy"><h2 id="par-h" data-decode>Last Delivery</h2><p>I also made a game. Get a transplant organ across ten highways in a blue police Porsche while a syndicate tries to stop you.</p><a class="btn" href="https://github.com/ShadowIzzHerZ/last-delivery" target="_blank" rel="noopener">Get the game</a></div>
+  <p class="huge"><span><span class="odo" data-from="47" data-to="0">0</span>%</span><small>of runs broke a policy, down from 47%</small></p>
+  <img class="policy" src="img/zen-policy.webp" width="1090" height="572" alt="Zen allows a cab claim, sends a large payment for approval and blocks a claim for wine" loading="lazy">
 </section>
 
-<section class="spiral" id="spiral" aria-labelledby="spi-h">
-  <div class="spiral-pin">
-    <h2 id="spi-h" data-decode>Everything, wound up</h2>
-    <div class="helix" id="helix" aria-hidden="true"></div>
-    <p class="note">Scroll to wind through. Pick a card to jump to its entry below.</p>
+<div class="pair">
+  <section class="otter" aria-labelledby="ott-h">
+    <h2 id="ott-h">TokenOtter</h2>
+    <p class="lead">A spend limit for AI coding agents. It pauses the agent before it goes over budget and tells you what finishing will likely cost.</p>
+    <p><a class="link" href="https://www.tokenotter.com" target="_blank" rel="noopener">Visit tokenotter.com</a></p>
+    <img src="img/tokenotter.webp" width="1600" height="1000" alt="TokenOtter home page: Know the cost first" loading="lazy">
+  </section>
+  <section class="dead" aria-labelledby="dea-h">
+    <h2 id="dea-h">Dead reckoning</h2>
+    <p class="lead">Tracks a vehicle through a tunnel using only the phone’s motion sensors and a learned correction.</p>
+    <figure><svg class="drive" viewBox="-14 -96 1000 190" role="img" aria-label="The recorded drive. The model holds the route through a 30 second stretch with no GPS and ends close to the true position.">
+<path class="ok" d="M0 0L7 3L30 7L45 10L60 13L75 16L91 19L106 22L121 25L135 29L151 32L194 40"/><path class="ok" d="M692 -35L698 -36L716 -36L733 -36L751 -36L768 -35L785 -35L802 -35L819 -34L836 -33L851 -31L867 -28L882 -25L897 -22L912 -18L926 -14L941 -10L955 -6L969 -2L973 -0"/><path class="truth" d="M522 -28L554 -34L567 -36L573 -35L585 -36L592 -36L604 -36L610 -35L622 -36L633 -36L655 -36"/>
+<path class="lost" pathLength="1" d="M194 40L202 41L219 42L236 43L254 42L272 41L292 38L313 32L337 24L361 14L385 6L408 -2L431 -9L453 -16L474 -20L494 -23L513 -26L532 -28L550 -28L567 -28L584 -28L601 -26L617 -25L633 -23L645 -20"/><path class="join" d="M645 -20L692 -35"/>
+<circle class="dot" cx="194" cy="40" r="7"/><circle class="dot" cx="655" cy="-36" r="7"/></svg><figcaption>A recorded drive. The bright stretch is 30 seconds without GPS, and the dashes show where the car really was. It drifted 2.9%.</figcaption></figure>
+    <p>On highway segments it had never seen, median drift after 5 seconds is <strong>3.4%</strong>. On a harder set of drives it is 22%, and that needs work.</p>
+    <p><a class="link" href="https://github.com/ShadowIzzHerZ/SIH-2k2026" target="_blank" rel="noopener">Read the code</a></p>
+  </section>
+</div>
+
+<section class="game" id="parallax" aria-labelledby="gam-h">
+  <div class="scene">
+    <div class="far"><img src="img/game-chase.webp" width="1376" height="768" alt="A blue police Porsche outruns bikers and a black muscle car on a coast road" loading="lazy"></div>
+    <div class="mid"><h2 id="gam-h">Last Delivery</h2></div>
+    <div class="near">
+      <div class="accordion">
+        <button type="button" aria-expanded="true"><img src="img/game-1.webp" width="1100" height="614" alt="An officer runs out of a hospital with an organ cooler" loading="lazy"><span>Grab the organ</span></button>
+        <button type="button" aria-expanded="false"><img src="img/game-2.webp" width="1100" height="614" alt="The officer loads the cooler into the Porsche" loading="lazy"><span>Get in the Porsche</span></button>
+        <button type="button" aria-expanded="false"><img src="img/game-3.webp" width="1100" height="614" alt="The Porsche trades fire with two pursuing cars in the rain" loading="lazy"><span>Lose the syndicate</span></button>
+      </div>
+      <div class="copy"><p class="lead">I also made a driving game. Get a transplant organ across ten highways before the clock runs out.</p><p><a class="link" href="https://github.com/ShadowIzzHerZ/last-delivery" target="_blank" rel="noopener">Get the game</a></p></div>
+    </div>
   </div>
 </section>
 
 <section class="index" id="projects" aria-labelledby="idx-h">
-  <h2 id="idx-h" data-decode>All 22 projects</h2>
-  <p class="index-intro">Public, private and unfinished. Save the ones you want to remember with the plus button, or swipe a row left.</p>
+  <div class="index-head"><h2 id="idx-h">All 22 projects</h2><p class="lead">Public, private and unfinished. Save any you like with the plus, or swipe a row left.</p></div>
+  <div class="spiral" id="spiral" aria-hidden="true"><div class="helix" id="helix"></div></div>
   <ul class="rows">
 <li class="row" id="p-tokenotter" data-id="tokenotter" data-img="tokenotter" data-tint="o">
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>TokenOtter</h3>
-    <p>Pauses an AI coding agent before it overspends, and shows what finishing will likely cost.<span class="tags">Product, payments, desktop installer</span></p>
+    <p>Pauses an AI coding agent before it overspends, and shows what finishing will likely cost. <span class="tags">Product, payments, desktop installer</span></p>
     <div class="acts"><a href="https://www.tokenotter.com" target="_blank" rel="noopener">Live site<span class="sr"> of TokenOtter</span></a><span class="status">Private code, two repos</span></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save TokenOtter to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
 </li>
-<li class="row" id="p-deadreckoning" data-id="deadreckoning" data-img="sih" data-tint="s">
+<li class="row" id="p-deadreckoning" data-id="deadreckoning" data-img="" data-tint="s">
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Dead reckoning without GPS</h3>
-    <p>Tracks a vehicle through tunnels from phone motion sensors and a learned correction model.<span class="tags">PyTorch, Kotlin, ONNX</span></p>
+    <p>Tracks a vehicle through tunnels from phone motion sensors and a learned correction model. <span class="tags">PyTorch, Kotlin, ONNX</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/SIH-2k2026" target="_blank" rel="noopener">Code<span class="sr"> for Dead reckoning without GPS</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Dead reckoning without GPS to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -143,7 +147,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Zen, the governed agent</h3>
-    <p>An AI agent for company admin that a rule engine checks before every action.<span class="tags">Python, FastAPI</span></p>
+    <p>An AI agent for company admin that a rule engine checks before every action. <span class="tags">Python, FastAPI</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/ZenMazon" target="_blank" rel="noopener">Code<span class="sr"> for Zen, the governed agent</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Zen, the governed agent to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -152,7 +156,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>ZenLens</h3>
-    <p>A browser agent that masks the private details it detects before the model sees the page.<span class="tags">Python, Chrome extension, PWA</span></p>
+    <p>A browser agent that masks the private details it detects before the model sees the page. <span class="tags">Python, Chrome extension, PWA</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/ZenLens" target="_blank" rel="noopener">Code<span class="sr"> for ZenLens</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save ZenLens to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -161,7 +165,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Zotify</h3>
-    <p>Describe a mood in a sentence and get real tracks back, familiar or far from it.<span class="tags">FastAPI, Postgres, semantic IDs</span></p>
+    <p>Describe a mood in a sentence and get real tracks back, familiar or far from it. <span class="tags">FastAPI, Postgres, semantic IDs</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/Zotify" target="_blank" rel="noopener">Code<span class="sr"> for Zotify</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Zotify to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -170,7 +174,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>SkyReady</h3>
-    <p>Predicts aircraft faults, then schedules hangars and spares to keep the fleet flying.<span class="tags">React, Python, OR-Tools</span></p>
+    <p>Predicts aircraft faults, then schedules hangars and spares to keep the fleet flying. <span class="tags">React, Python, OR-Tools</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/SkyReady" target="_blank" rel="noopener">Code<span class="sr"> for SkyReady</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save SkyReady to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -179,16 +183,16 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Zen fraud console</h3>
-    <p>Scores a live stream of simulated card payments and explains every alert.<span class="tags">Python, NiceGUI, Kotlin</span></p>
+    <p>Scores a live stream of simulated card payments and explains every alert. <span class="tags">Python, NiceGUI, Kotlin</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/Fraud-Analysis-Using-AI-ML" target="_blank" rel="noopener">Code<span class="sr"> for Zen fraud console</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Zen fraud console to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
 </li>
-<li class="row" id="p-shuttle" data-id="shuttle" data-img="shuttle" data-tint="s">
+<li class="row" id="p-shuttle" data-id="shuttle" data-img="ph-dest" data-tint="s">
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Waiting for the Shuttle</h3>
-    <p>A prototype that estimates when the next campus cart comes, using our own stopwatch timings.<span class="tags">JavaScript, Android, design research</span></p>
+    <p>A prototype that estimates when the next campus cart comes, using our own stopwatch timings. <span class="tags">JavaScript, Android, design research</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/waiting-for-the-shuttle" target="_blank" rel="noopener">Code<span class="sr"> for Waiting for the Shuttle</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Waiting for the Shuttle to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -197,7 +201,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>LPU Wayfinder</h3>
-    <p>A campus map that finds any block and the shortest walk to it.<span class="tags">Next.js, Supabase</span></p>
+    <p>A campus map that finds any block and the shortest walk to it. <span class="tags">Next.js, Supabase</span></p>
     <div class="acts"><a href="https://github.com/dushyantpal38-ui/lpu-wayfinder" target="_blank" rel="noopener">Code<span class="sr"> for LPU Wayfinder</span></a><span class="status">Built with Dushyant, who hosts the repo</span></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save LPU Wayfinder to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -206,7 +210,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Zen civic reporter</h3>
-    <p>Photograph a pothole, pin it on a shared map, and follow its status. Works offline.<span class="tags">JavaScript, TensorFlow.js, Supabase</span></p>
+    <p>Photograph a pothole, pin it on a shared map, and follow its status. Works offline. <span class="tags">JavaScript, TensorFlow.js, Supabase</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/A-civic-issue-reporter" target="_blank" rel="noopener">Code<span class="sr"> for Zen civic reporter</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Zen civic reporter to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -215,16 +219,16 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Peer tutoring marketplace</h3>
-    <p>Students swap what they can teach for what they want to learn, with no fees.<span class="tags">JavaScript, Supabase</span></p>
+    <p>Students swap what they can teach for what they want to learn, with no fees. <span class="tags">JavaScript, Supabase</span></p>
     <div class="acts"><a href="https://zen-peer-tutoring.antideploy.app" target="_blank" rel="noopener">Live site<span class="sr"> of Peer tutoring marketplace</span></a><a href="https://github.com/ShadowIzzHerZ/The-Peer-Tutoring-Marketplace" target="_blank" rel="noopener">Code<span class="sr"> for Peer tutoring marketplace</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Peer tutoring marketplace to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
 </li>
-<li class="row" id="p-delivery" data-id="delivery" data-img="delivery" data-tint="n">
+<li class="row" id="p-delivery" data-id="delivery" data-img="game-chase" data-tint="n">
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Last Delivery</h3>
-    <p>A driving game. One Porsche, one transplant organ, ten highways and a boss truck.<span class="tags">HTML canvas, JavaScript</span></p>
+    <p>A driving game. One Porsche, one transplant organ, ten highways and a boss truck. <span class="tags">HTML canvas, JavaScript</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/last-delivery" target="_blank" rel="noopener">Code<span class="sr"> for Last Delivery</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Last Delivery to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -233,7 +237,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Bluff</h3>
-    <p>The card game of lying, played with friends over live video.<span class="tags">Node.js, WebRTC, Python</span></p>
+    <p>The card game of lying, played with friends over live video. <span class="tags">Node.js, WebRTC, Python</span></p>
     <div class="acts"><span class="status">Private code</span></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Bluff to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -242,7 +246,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Repo Explainer</h3>
-    <p>Paste a GitHub link and get a file map, a summary and a place to start reading.<span class="tags">Next.js, TypeScript</span></p>
+    <p>Paste a GitHub link and get a file map, a summary and a place to start reading. <span class="tags">Next.js, TypeScript</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/repo-explainer" target="_blank" rel="noopener">Code<span class="sr"> for Repo Explainer</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Repo Explainer to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -251,7 +255,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>ZenConv</h3>
-    <p>Hold Command over a file in Finder and a wheel offers every format it can become.<span class="tags">Swift, macOS</span></p>
+    <p>Hold Command over a file in Finder and a wheel offers every format it can become. <span class="tags">Swift, macOS</span></p>
     <div class="acts"><span class="status">Early scaffold, not published yet</span></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save ZenConv to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -260,7 +264,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Live ISS tracker</h3>
-    <p>A terminal app that follows the space station, refreshed every five seconds.<span class="tags">Python, no dependencies</span></p>
+    <p>A terminal app that follows the space station, refreshed every five seconds. <span class="tags">Python, no dependencies</span></p>
     <div class="acts"><span class="status">On my machine</span></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Live ISS tracker to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -269,7 +273,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>F1 telemetry</h3>
-    <p>Plots the speed trace of Verstappen’s fastest qualifying lap, Bahrain 2023.<span class="tags">Python, FastF1</span></p>
+    <p>Plots the speed trace of Verstappen’s fastest qualifying lap, Bahrain 2023. <span class="tags">Python, FastF1</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/F1-Telemetry" target="_blank" rel="noopener">Code<span class="sr"> for F1 telemetry</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save F1 telemetry to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -278,7 +282,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Java screen mirror</h3>
-    <p>Mirrors the screen in a window and blacks out what is under the cursor.<span class="tags">Java, Swing</span></p>
+    <p>Mirrors the screen in a window and blacks out what is under the cursor. <span class="tags">Java, Swing</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/Stuffromsomewhere" target="_blank" rel="noopener">Code<span class="sr"> for Java screen mirror</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Java screen mirror to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -287,7 +291,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>LeetCode solutions</h3>
-    <p>Sixteen solved problems, from Two Sum to Median of Two Sorted Arrays.<span class="tags">Java, Python</span></p>
+    <p>Sixteen solved problems, from Two Sum to Median of Two Sorted Arrays. <span class="tags">Java, Python</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/Random-Projects" target="_blank" rel="noopener">Code<span class="sr"> for LeetCode solutions</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save LeetCode solutions to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -296,7 +300,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Attendance tracker</h3>
-    <p>Checks employees in and out from the command line and keeps the log.<span class="tags">Python</span></p>
+    <p>Checks employees in and out from the command line and keeps the log. <span class="tags">Python</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/Employee-Checking" target="_blank" rel="noopener">Code<span class="sr"> for Attendance tracker</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Attendance tracker to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -305,7 +309,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Simple calculator</h3>
-    <p>Adds, subtracts, multiplies, and politely refuses to divide by zero.<span class="tags">Python</span></p>
+    <p>Adds, subtracts, multiplies, and politely refuses to divide by zero. <span class="tags">Python</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/Simple-Calc" target="_blank" rel="noopener">Code<span class="sr"> for Simple calculator</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Simple calculator to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -314,51 +318,47 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>GitHub profile cards</h3>
-    <p>A script that redraws my GitHub stats as SVG cards on a schedule.<span class="tags">Python, GitHub Actions</span></p>
+    <p>A script that redraws my GitHub stats as SVG cards on a schedule. <span class="tags">Python, GitHub Actions</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/ShadowIzzHerZ" target="_blank" rel="noopener">Code<span class="sr"> for GitHub profile cards</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save GitHub profile cards to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
 </li>
   </ul>
   <aside class="shortlist" id="shortlist" aria-labelledby="sl-h">
-    <h3 id="sl-h">Your shortlist</h3>
-    <p class="empty">Nothing saved yet. Anything you save stays in this browser.</p>
+    <div><h3 id="sl-h">Your shortlist</h3>
+    <p class="empty">Nothing saved yet. Your picks stay in this browser.</p><p class="full">Drag to reorder. Your picks stay in this browser.</p>
+    <button class="btn" id="picks" type="button">Start with my three picks</button>
+    <button class="btn" id="copy" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg><span>Copy as text</span></button></div>
     <ol id="sl"></ol>
-    <button class="btn" id="copy" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg><span>Copy as text</span></button>
   </aside>
 </section>
 
-<section class="iss" aria-labelledby="iss-h">
-  <pre id="globe" role="img" aria-label="Rotating globe drawn in text characters, with the space station marked"></pre>
-  <div class="iss-copy"><h2 id="iss-h" data-decode>Small tools count too</h2><p>I wrote a Python script that follows the International Space Station from a terminal. This globe asks the same public service where it is.</p><p id="iss-live" aria-live="off">Finding the station.</p></div>
-</section>
-
-<section class="tether" id="tether" aria-labelledby="tet-h">
-  <h2 id="tet-h" data-decode>What I reach for</h2>
-  <div class="tether-stage"><canvas aria-hidden="true"></canvas><button class="core" type="button">Snap it</button>
+<section class="about" id="about" aria-labelledby="abo-h">
+  <div class="portrait"><canvas id="portrait" role="img" aria-label="Portrait of Soham at a desk with headphones on, drawn in particles" hidden></canvas><img class="fallback" src="img/avatar.jpg" width="414" height="414" alt="Illustration of Soham at a desk with headphones on" loading="lazy"></div>
+  <div class="copy">
+    <h2 id="abo-h">CS student from Kolkata</h2>
+    <p class="lead">I’m in my first year at Lovely Professional University in Punjab. Most of what I build starts at a hackathon and keeps going after it.</p>
+    <p>That second half is the part I like: measuring whether the thing works, writing down where it doesn’t, and fixing it. Away from code I’m into photography, football and cricket. I speak English, Hindi and French.</p>
+    <div class="people"><h3>Built with</h3>
+    <button class="fan" id="fan" type="button" aria-expanded="false" aria-label="Show teammates">
+      <span class="av"><b>A</b><em>Akanksha</em></span><span class="av"><b>R</b><em>Ridhima</em></span><span class="av"><b>K</b><em>Keshav</em></span><span class="av"><b>D</b><em>Dushyant</em></span><span class="av"><b>R</b><em>Rehan</em></span><span class="av"><b>S</b><em>Sakshi</em></span>
+    </button></div>
+  </div>
+  <div class="tether" id="tether" role="group" aria-labelledby="tet-h">
+    <h3 id="tet-h">What I reach for</h3>
+    <div class="tether-stage"><canvas aria-hidden="true"></canvas><button class="core" type="button">Snap the ropes</button>
     <ul><li>Python</li><li>PyTorch</li><li>FastAPI</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Kotlin</li><li>Java</li><li>Postgres</li><li>Supabase</li><li>Redis</li><li>Docker</li><li>ONNX</li><li>TensorFlow.js</li><li>OR-Tools</li></ul></div>
-</section>
-
-<section class="people" aria-labelledby="peo-h">
-  <div><h2 id="peo-h" data-decode>Not built alone</h2><p>These people share the credit on the projects beside their names.</p></div>
-  <button class="fan" id="fan" type="button" aria-expanded="false" aria-label="Show teammates">
-    <span class="av" style="--i:0"><b>AJ</b><em>Akanksha<small>Zen, ZenLens, Shuttle</small></em></span>
-    <span class="av" style="--i:1"><b>RS</b><em>Ridhima<small>ZenLens</small></em></span>
-    <span class="av" style="--i:2"><b>KD</b><em>Keshav<small>ZenLens</small></em></span>
-    <span class="av" style="--i:3"><b>DP</b><em>Dushyant<small>Wayfinder</small></em></span>
-    <span class="av" style="--i:4"><b>R</b><em>Rehan<small>Shuttle</small></em></span>
-    <span class="av" style="--i:5"><b>S</b><em>Sakshi<small>Shuttle</small></em></span>
-  </button>
+  </div>
 </section>
 </main>
 
 <footer id="contact">
-  <div class="foot-top">
-    <h2 data-decode>Building something? Tell me.</h2>
+  <div class="copy">
+    <h2>Let’s build something</h2>
     <a class="venom" href="https://www.linkedin.com/in/soham-ghosh-249615293/" target="_blank" rel="noopener"><span class="goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="venom-text">Message me on LinkedIn</span></a>
-    <p><a href="https://github.com/ShadowIzzHerZ" target="_blank" rel="noopener">GitHub</a> <a href="#top">Back to the top</a></p>
+    <p><a class="link" href="https://github.com/ShadowIzzHerZ" target="_blank" rel="noopener">GitHub</a><a class="link" href="#top">Back to the top</a></p>
   </div>
-  <p class="monument" aria-hidden="true">Soham Ghosh</p>
+  <div class="iss"><canvas id="globe" role="img" aria-label="A turning globe drawn in text characters, with the space station marked"></canvas><i class="station" aria-hidden="true"></i><p>My smallest tool follows the space station from a terminal. <span id="iss-live">This globe asks the same public service where it is.</span></p></div>
 </footer>
 <div role="status" aria-live="polite"><ol class="toasts" id="toasts"></ol></div>
 <script src="app.js" defer></script>
