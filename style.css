@@ -201,7 +201,8 @@ footer{background:var(--deep);color:var(--on-deep);min-height:92svh;display:flex
 ::view-transition-new(root){animation:wipe .9s cubic-bezier(.76,0,.24,1)}
 @keyframes wipe{from{clip-path:polygon(100% 0,130% 0,130% 100%,130% 100%)}to{clip-path:polygon(-30% 0,130% 0,130% 100%,0 100%)}}
 
-@media (max-width:1000px){.index{grid-template-columns:minmax(0,1fr)}.shortlist{position:relative;top:0;margin-top:40px}.row-face{grid-template-columns:minmax(0,1fr) auto 48px}.row p{grid-column:1/-1;grid-row:2}}
+@media (max-width:1180px){.index{grid-template-columns:minmax(0,1fr)}.shortlist{position:relative;top:0;margin-top:40px}.row-face{grid-template-columns:minmax(0,1fr) auto 48px}.row p{grid-column:1/-1;grid-row:2}}
+@media (max-width:1100px){.stack{--w:min(27vw,34svh);left:33%}}
 @media (max-width:760px){
 .hero{grid-template:auto auto auto auto/minmax(0,1fr);min-height:0}.hero .monument{margin-top:36px;white-space:normal;font-size:27.5vw;line-height:.8;padding-bottom:.06em}
 .hero-copy{padding:26px 0 8px}.lead{margin-bottom:26px}.stage{height:390px}.stack{--w:min(52vw,215px);left:36%}.layers{width:25%;font-size:.875rem}
@@ -216,6 +217,7 @@ footer{background:var(--deep);color:var(--on-deep);min-height:92svh;display:flex
 #globe{font-size:1.72vw;margin:0 calc(var(--m)*-1)}.tether-stage{height:640px}.core{width:92px;height:92px;margin:-46px;font-size:1rem}.tether li{padding:9px 13px}
 .fan{height:400px}.av{bottom:170px}.fan[aria-expanded=true] .av,.fan.hover .av{transform:translate(calc((mod(var(--i),3) - 1)*32cqw),calc(round(down,var(--i)/3)*180px - 110px))}
 footer .monument{white-space:normal;font-size:27.5vw;line-height:.8;margin-top:80px;padding-bottom:.08em}}
+@media (max-width:359px){.theme-word{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
 .spiral{height:auto}.spiral-pin{position:static;height:auto}.helix{position:static;display:flex;gap:10px;overflow-x:auto;margin:32px 0}.card{position:relative;left:0;top:0;margin:0;flex:none}.spiral .note{position:static}}
 html:not(.js) :is(.spiral,.shortlist,.save,.tether-stage canvas,.core,#globe,#iss-live,#theme,#portrait){display:none}html:not(.js) .portrait .fallback{display:block}html:not(.js) .tether-stage{height:auto}html:not(.js) .tether li{position:static;display:inline-block;margin:4px}html:not(.js) .carousel{height:auto}html:not(.js) .carousel figure{position:static;transform:none;margin:0 0 32px;opacity:1}html:not(.js) .carousel figcaption{opacity:1!important}html:not(.js) .car-nav{display:none}

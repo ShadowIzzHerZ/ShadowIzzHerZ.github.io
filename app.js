@@ -216,10 +216,12 @@ gl_FragColor=mix(texture2D(A,clamp(ua,0.,1.)),texture2D(B,clamp(ub,0.,1.)),e);}`
     im.src = src;
   });
   const cache = {}, get = s => cache[s] ||= load(s);
+  const bail = () => { still.style.visibility = ''; cv.remove(); swap = b => { still.src = b.dataset.src; }; }; // back to the plain picture
+  cv.addEventListener('webglcontextlost', bail);
   let A, B, p = 0, force = 0, tf = 0, m = [.5, .5], tm = [.5, .5];
   get(tabs[0].dataset.src).then(first => {
     A = B = first; box.append(cv); still.style.visibility = 'hidden';
-    swap = b => { still.src = b.dataset.src; get(b.dataset.src).then(x => { if (p > .5) A = B; B = x; p = .001; }); };
+    swap = b => { still.src = b.dataset.src; get(b.dataset.src).then(x => { if (p > .5) A = B; B = x; p = .001; }).catch(bail); };
     box.onpointermove = e => { const r = box.getBoundingClientRect(); tm = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; tf = 1; };
     box.onpointerleave = () => { tf = 0; };
     const scale = (i, r) => i > r ? [r / i, 1] : [1, i / r];
@@ -348,7 +350,7 @@ function remove(id, quiet) {
   const li = live().find(l => l.dataset.id === id), hadFocus = li.contains(document.activeElement);
   li.classList.add('gone'); setTimeout(() => li.remove(), 340);
   saved.splice(at, 1); sync();
-  if (hadFocus) ($('.del', live()[Math.min(at, saved.length - 1)] || document) || $('.save', byId[id])).focus({ preventScroll: true });
+  if (hadFocus) (saved.length ? $('.del', live()[Math.min(at, saved.length - 1)]) : $('.save', byId[id])).focus({ preventScroll: true });
   if (!quiet) toast(`Removed ${nameOf(id)}`, () => add(id, at, true));
 }
 const toggle = id => saved.includes(id) ? remove(id) : add(id);

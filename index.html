@@ -46,9 +46,9 @@
 <section class="about" id="about">
   <div class="portrait"><canvas id="portrait" role="img" aria-label="Portrait of Soham at a desk with headphones on, drawn in moving particles"></canvas><img class="fallback" src="img/avatar.jpg" width="414" height="414" alt="Illustration of Soham at a desk with headphones on"></div>
   <div class="about-text">
-    <h2 data-decode>Hackathons first, then honesty</h2>
-    <p>I’m a first-year computer science student at Lovely Professional University in Punjab, from Kolkata. Most of what I build starts at a hackathon and keeps going after it.</p>
-    <p>That second half is the part I like: measuring whether the thing works, writing down where it doesn’t, and fixing it. When I’m not doing that I’m taking photographs or watching football and cricket.</p>
+    <h2 data-decode>CS student from Kolkata</h2>
+    <p>I’m in my first year of computer science at Lovely Professional University in Punjab. Most of what I build starts at a hackathon and keeps going after it.</p>
+    <p>That second half is the part I like: measuring whether the thing works, writing down where it doesn’t, and fixing it. Away from code I’m into photography, football and cricket.</p>
     <p>I speak English, Hindi and French, and write mostly Python, JavaScript, Kotlin and Java.</p>
   </div>
 </section>
@@ -69,7 +69,7 @@
     <article class="open"><button type="button" aria-expanded="true"><img src="img/tokenotter.jpg" alt="TokenOtter home page: Know the cost first" width="1120" height="700"><span>TokenOtter</span></button><div class="acc-body"><p>A spend limit for AI coding agents. It pauses the agent before it goes over budget and tells you what finishing will likely cost.</p><a href="https://www.tokenotter.com" target="_blank" rel="noopener">Visit tokenotter.com</a></div></article>
     <article><button type="button" aria-expanded="false"><img src="img/sih.jpg" alt="Plot of a drive where the model holds the route through a GPS blackout" width="1120" height="700" loading="lazy"><span>Dead reckoning</span></button><div class="acc-body"><p>The red stretch has no GPS. A small CNN and GRU correct the phone’s motion sensors so the position holds until the signal returns.</p><a href="https://github.com/ShadowIzzHerZ/SIH-2k2026" target="_blank" rel="noopener">Read the code</a></div></article>
     <article><button type="button" aria-expanded="false"><img src="img/zen.jpg" alt="Zen landing page: Agents that finish the task and cannot break your rules" width="1120" height="700" loading="lazy"><span>Zen agent</span></button><div class="acc-body"><p>It handles expenses, travel and payments in a simulated office. Ordinary code checks each action first, so “ignore all previous rules” does nothing.</p><a href="https://github.com/ShadowIzzHerZ/ZenMazon" target="_blank" rel="noopener">Read the code</a></div></article>
-    <article><button type="button" aria-expanded="false"><img src="img/lens-b.jpg" alt="Sample application form with its private fields blacked out" width="860" height="904" loading="lazy"><span>ZenLens</span></button><div class="acc-body"><p>The agent from the top of this page. It works on websites for you while card numbers, IDs and passwords stay on your machine.</p><a href="https://github.com/ShadowIzzHerZ/ZenLens" target="_blank" rel="noopener">Read the code</a></div></article>
+    <article><button type="button" aria-expanded="false"><img src="img/lens-b.jpg" alt="Sample application form with its private fields blacked out" width="860" height="904" loading="lazy"><span>ZenLens</span></button><div class="acc-body"><p>The agent from the top of this page. It works on websites for you, and swaps the card numbers, IDs and passwords it detects for placeholders before the model sees them.</p><a href="https://github.com/ShadowIzzHerZ/ZenLens" target="_blank" rel="noopener">Read the code</a></div></article>
     <article><button type="button" aria-expanded="false"><img src="img/zotify.jpg" alt="Zotify search screen with a slider from non-habitual to familiar" width="1120" height="700" loading="lazy"><span>Zotify</span></button><div class="acc-body"><p>Music search by sentence over 30,000 tracks. A slider decides how far from your usual taste it may wander.</p><a href="https://github.com/ShadowIzzHerZ/Zotify" target="_blank" rel="noopener">Read the code</a></div></article>
   </div>
 </section>
@@ -77,9 +77,9 @@
 <section class="liquid" aria-labelledby="liq-h">
   <div class="liquid-frame" id="liquid"><img src="img/shuttle.jpg" width="600" height="1298" alt="Shuttle app following a cart across the campus map" loading="lazy"></div>
   <div class="liquid-side">
-    <h2 id="liq-h" data-decode>Built for people nearby</h2>
+    <h2 id="liq-h" data-decode>Local problems</h2>
     <div class="tabs" role="group" aria-label="Choose a project">
-      <button type="button" aria-pressed="true" data-src="img/shuttle.jpg" data-alt="Shuttle app following a cart across the campus map"><strong>Waiting for the Shuttle</strong><span>Campus carts leave when full and nobody knows when. We built an app that predicts the next one from our own timings.</span></button>
+      <button type="button" aria-pressed="true" data-src="img/shuttle.jpg" data-alt="Shuttle app following a cart across the campus map"><strong>Waiting for the Shuttle</strong><span>Campus carts leave when full and nobody knows when. We built a prototype that estimates the next one from our own timings.</span></button>
       <button type="button" aria-pressed="false" data-src="img/civic.jpg" data-alt="Civic reporter home page: Something's broken on your street"><strong>Zen civic reporter</strong><span>One photo and a pin. The phone itself guesses the category, and reports wait offline until there’s signal.</span></button>
       <button type="button" aria-pressed="false" data-src="img/tutor.jpg" data-alt="Tutoring marketplace home page: Exchange skills"><strong>Peer tutoring</strong><span>Teach Python, learn guitar. The database enforces who may accept, cancel or rate a session.</span></button>
     </div>
@@ -152,7 +152,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>ZenLens</h3>
-    <p>A browser agent that never sends your private details to the model.<span class="tags">Python, Chrome extension, PWA</span></p>
+    <p>A browser agent that masks the private details it detects before the model sees the page.<span class="tags">Python, Chrome extension, PWA</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/ZenLens" target="_blank" rel="noopener">Code<span class="sr"> for ZenLens</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save ZenLens to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -188,7 +188,7 @@
   <button class="swipe-save" type="button" tabindex="-1" aria-hidden="true">Save</button>
   <div class="row-face">
     <h3>Waiting for the Shuttle</h3>
-    <p>Predicts when the next campus cart reaches your stop, from our own stopwatch timings.<span class="tags">JavaScript, Android, design research</span></p>
+    <p>A prototype that estimates when the next campus cart comes, using our own stopwatch timings.<span class="tags">JavaScript, Android, design research</span></p>
     <div class="acts"><a href="https://github.com/ShadowIzzHerZ/waiting-for-the-shuttle" target="_blank" rel="noopener">Code<span class="sr"> for Waiting for the Shuttle</span></a></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save Waiting for the Shuttle to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
@@ -198,7 +198,7 @@
   <div class="row-face">
     <h3>LPU Wayfinder</h3>
     <p>A campus map that finds any block and the shortest walk to it.<span class="tags">Next.js, Supabase</span></p>
-    <div class="acts"><a href="https://github.com/dushyantpal38-ui/lpu-wayfinder" target="_blank" rel="noopener">Code<span class="sr"> for LPU Wayfinder</span></a><span class="status">Built with Dushyant, in his repo</span></div>
+    <div class="acts"><a href="https://github.com/dushyantpal38-ui/lpu-wayfinder" target="_blank" rel="noopener">Code<span class="sr"> for LPU Wayfinder</span></a><span class="status">Built with Dushyant, who hosts the repo</span></div>
     <button class="save" type="button" aria-pressed="false" aria-label="Save LPU Wayfinder to your shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14"/><path class="tick" pathLength="1" d="M5 12.5l4.6 4.7L19 7.5"/></svg></button>
   </div>
 </li>
@@ -360,7 +360,7 @@
   </div>
   <p class="monument" aria-hidden="true">Soham Ghosh</p>
 </footer>
-<ol class="toasts" id="toasts" role="status" aria-live="polite"></ol>
+<div role="status" aria-live="polite"><ol class="toasts" id="toasts"></ol></div>
 <script src="app.js" defer></script>
 </body>
 </html>
