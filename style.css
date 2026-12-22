@@ -282,7 +282,7 @@ footer .copy { max-width: none; } footer .link + .link { margin-left: 1.6rem; }
   .explode { height: 55vw; } .stage { --w: 113cqw; left: calc(50% - var(--w) * .5015); }
   .layer b { display: none; } .parts { display: block; }
   .stops span { font-size: .72rem; }
-  .hero-foot { flex-direction: column; align-items: stretch; gap: 2rem; } .scrub { flex: none; }
+  .hero-foot { flex-direction: column; align-items: stretch; gap: 2rem; } .scrub { flex: none; order: -1; } /* beside the map it moves, clear of the browser toolbar */
   .carousel { height: 33rem; } .car-nav { gap: .6rem; } .car-nav p { width: auto; flex: 1; font-size: 1rem; }
   .facts { gap: 2rem; } .huge { font-size: 34vw; } .huge small { margin-top: 1.4rem; }
   .tabs { display: flex; } .tabs button { flex: 1; padding: 0 .5rem; font-size: .95rem; }
