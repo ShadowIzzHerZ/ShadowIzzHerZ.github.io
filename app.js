@@ -367,7 +367,7 @@ const nameOf = id => $('h3', byId[id]).textContent;
   const measure = () => {
     vh = innerHeight; const lr = list.getBoundingClientRect(), sr = s.getBoundingClientRect(); y0 = lr.top + scrollY; total = lr.height;
     tops = rows.map(r => r.offsetTop + r.offsetHeight / 2 + (r.offsetParent === list ? 0 : -list.offsetTop));
-    side = getComputedStyle(s).position === 'sticky'; R = Math.min(sr.width * .42, 250); gap = cards[0].offsetHeight * 1.14;
+    side = getComputedStyle(s).position === 'sticky'; R = Math.min(sr.width * .42, 250, (sr.width - cards[0].offsetWidth) / 2 + (side ? 40 : -10)); gap = cards[0].offsetHeight * 1.24;
     if (!side) y0 = sr.top + scrollY;
   };
   const goal = () => {

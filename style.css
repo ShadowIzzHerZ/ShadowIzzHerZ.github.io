@@ -192,9 +192,9 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .row.drag .swipe-save, .row.openx .swipe-save { visibility: visible; }
 .spiral { grid-column: 2; grid-row: 3; position: sticky; top: 0; height: 100vh; perspective: 1100px; overflow: clip; overflow-clip-margin: 60px; }
 .helix { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
-.card { position: absolute; width: 17rem; aspect-ratio: 1.6; margin: -5.3rem -8.5rem; border-radius: 10px; overflow: hidden; will-change: transform; background: var(--c, #1b5e37); color: var(--ct, #fff); text-align: left; }
-.card img { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
-.card span { position: absolute; left: .5rem; bottom: .5rem; background: var(--ink); color: var(--ground); font-weight: 700; font-size: .85rem; line-height: 1; padding: .45rem .6rem; border-radius: 6px; }
+.card { position: absolute; width: 17rem; margin: -6.4rem -8.5rem; border-radius: 10px; overflow: hidden; will-change: transform; background: var(--ink); color: var(--ground); text-align: left; }
+.card img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; object-position: top; pointer-events: none; }
+.card span { display: block; font-weight: 700; font-size: .95rem; line-height: 1.2; padding: .5rem .75rem .55rem; white-space: nowrap; } /* below the picture, never on it */
 .card i { position: absolute; inset: 0; background: var(--ground); will-change: opacity; }
 .t-o { --c: #c42b20; } .t-s { --c: #ffb84d; --ct: #24170a; } .t-n { --c: #22363f; } .t-p { --c: #1b5e37; }
 
@@ -288,7 +288,7 @@ footer .copy { max-width: none; } footer .link + .link { margin-left: 1.6rem; }
   .tabs { display: flex; } .tabs button { flex: 1; padding: 0 .5rem; font-size: .95rem; }
   .dead h2 { font-size: 10.3vw; } .plate { aspect-ratio: 1100 / 330; } .tar { stroke-width: 74; } .t-raw { stroke-width: 9; stroke-dasharray: 1 18; } .t-model { stroke-width: 13; } .cars circle { r: 19px; stroke-width: 6; } .keys { flex-direction: column; } .dead-num { font-size: 26vw; }
   .accordion { aspect-ratio: 1.25; } .accordion button { width: 74%; }
-  .shortlist { grid-template-columns: minmax(0, 1fr); } .card { width: 13rem; margin: -4.1rem -6.5rem; }
+  .shortlist { grid-template-columns: minmax(0, 1fr); } .card { width: 13rem; margin: -5.1rem -6.5rem; } .card span { font-size: .84rem; padding-inline: .6rem; }
   .fan { height: 12rem; } .fan b { margin: 0 auto; } .fan[aria-expanded=true] .av { transform: translate(calc(var(--c) * 6.4rem), calc(var(--r) * 5.9rem)); }
   .av { --c: var(--i); --r: 0; } .av:nth-child(4) { --c: 0; --r: 1; } .av:nth-child(5) { --c: 1; --r: 1; }
   .tether-stage { height: 36rem; } .core { padding: 0 1rem; font-size: .95rem; } .tether li button { font-size: calc(.9rem + var(--n) * .07rem); min-height: 2.75rem; }
