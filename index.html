@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#dfe6e9">
 <link rel="icon" href="img/avatar.jpg">
 <link rel="preload" href="fonts/monasans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=aaa506ab">
+<link rel="stylesheet" href="style.css?v=936343d9">
 <script>document.documentElement.classList.add('js');document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
 <body>
@@ -57,7 +57,7 @@
       <svg class="cars" viewBox="-70 -125 1100 250" aria-hidden="true"><circle class="c-raw" cx="939.2" cy="71.8" r="9"/><circle class="c-true" cx="936.7" cy="-0.0" r="9"/><circle class="c-model" cx="925.9" cy="25.1" r="9"/></svg>
     </div>
     <div class="replay-ui">
-      <div class="drag"><label for="blackout"><output id="secs">30</output> seconds without GPS</label><input id="blackout" type="range" min="0" max="30" step="0.1" value="30"></div>
+      <div class="drag"><label for="blackout"><b id="secs">30</b> seconds without GPS</label><input id="blackout" type="range" min="0" max="30" step="0.1" value="30"></div>
       <ul class="keys"><li class="k-true">Where the car was</li><li class="k-model">With my model <b><span id="off-model">27</span> m off</b></li><li class="k-raw">Sensors alone <b><span id="off-raw">72</span> m off</b></li></ul>
     </div>
     <figcaption>A real highway drive from the public comma2k19 dataset, 945 metres long. This replay uses my first model. The current one drifts less across the full test set, but more on this drive.</figcaption>
@@ -287,6 +287,6 @@
   <div class="iss"><canvas id="globe" role="img" aria-label="A turning globe drawn in text characters, with the space station marked"></canvas><i class="station" aria-hidden="true"></i><p>My smallest tool follows the space station from a terminal. <span id="iss-live">This globe asks the same public service where it is.</span></p></div>
 </footer>
 <div role="status" aria-live="polite"><ol class="toasts" id="toasts"></ol></div>
-<script src="app.js?v=aaa506ab" defer></script>
+<script src="app.js?v=936343d9" defer></script>
 </body>
 </html>

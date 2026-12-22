@@ -149,7 +149,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .t-raw { stroke: #8fb7d9; stroke-width: 4; stroke-dasharray: 1 9; } .t-model { stroke: var(--amber); stroke-width: 6; }
 .cars circle { stroke: #22282b; stroke-width: 3; } .c-true { fill: #fff; } .c-model { fill: var(--amber); } .c-raw { fill: #8fb7d9; }
 .replay-ui { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem clamp(2rem, 5vw, 5rem); align-items: end; margin-top: 1.5rem; }
-.drag label { font-weight: 650; font-size: 1.15rem; } .drag output { display: inline-block; min-width: 1.35em; font-variant-numeric: tabular-nums; }
+.drag label { font-weight: 650; font-size: 1.15rem; } .drag b { font-weight: inherit; display: inline-block; min-width: 1.35em; font-variant-numeric: tabular-nums; }
 .dead input[type=range] { --ink: #7d8a8c; --accent: var(--amber); --ground: #22282b; display: block; }
 .keys { display: flex; flex-wrap: wrap; gap: .4rem 2rem; padding-bottom: .65rem; } .keys b { font-variant-numeric: tabular-nums; }
 .keys li::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; background: var(--k); margin-right: .55rem; }
