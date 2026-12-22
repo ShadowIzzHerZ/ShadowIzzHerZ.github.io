@@ -42,8 +42,8 @@ h3 { font-size: 1.35rem; font-weight: 700; font-stretch: 112%; letter-spacing: -
 button:active, .btn:active, .venom:active .venom-text { transform: scale(.97); }
 
 /* Checkmark that draws itself */
-.tick { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset .34s .06s var(--out); }
-[aria-pressed=true] .tick, .done .tick { stroke-dashoffset: 0; }
+.tick { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset .34s .06s var(--out); visibility: hidden; }
+[aria-pressed=true] .tick, .done .tick { stroke-dashoffset: 0; visibility: visible; }
 
 /* Entrances */
 .js [data-in] { opacity: 0; transform: translateY(28px); }

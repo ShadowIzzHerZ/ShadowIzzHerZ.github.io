@@ -9,3 +9,5 @@ My portfolio. Plain HTML, CSS and JavaScript, no build step and no libraries.
 Preview it with `python3 -m http.server`.
 
 The campus in the hero is five layers rendered from my team's shuttle prototype. Map data © OpenStreetMap contributors (ODbL). Font: Mona Sans, SIL Open Font License, see `fonts/OFL.txt`. Globe outline: Natural Earth.
+
+`index.html` loads `style.css` and `app.js` with a `?v=` tag. Change the tag when you edit either file, or returning visitors keep the old copy for a while.
