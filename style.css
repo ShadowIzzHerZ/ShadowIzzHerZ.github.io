@@ -55,7 +55,7 @@ html { scroll-padding-top: 4rem; }
 nav { display: flex; align-items: center; gap: clamp(.25rem, 1vw, .75rem); height: 4rem; padding: 0 var(--pad); font-weight: 650; }
 nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .85rem; border-radius: 99px; text-decoration: none; transition: background-color .15s, color .15s; }
 nav a[aria-current] { background: var(--ink); color: var(--ground); }
-nav .me { padding: 0; margin-right: .5rem; } nav .me img { width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+nav .me { flex: none; padding: 0; margin-right: .5rem; } nav .me img { width: 2.5rem; height: 2.5rem; border-radius: 50%; }
 #theme { flex: none; margin-left: auto; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem 0 .85rem; border-radius: 99px; background: var(--raise); transition: transform .15s var(--out); }
 #theme svg { width: 1.2rem; height: 1.2rem; }
 #theme .moon { fill: currentColor; } #theme .sun { fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; display: none; }
@@ -299,5 +299,6 @@ footer .copy { max-width: none; } footer .link + .link { margin-left: 1.6rem; }
   .spiral { display: none; } .index { grid-template-columns: 1fr; } .rows { grid-row: 3; }
 }
 
-@media (max-width: 390px) { nav .me { display: none; } nav a { padding: 0 .55rem; } }
+@media (max-width: 430px) { nav .me { display: none; } }
+@media (max-width: 390px) { nav a { padding: 0 .55rem; } }
 @media (max-width: 350px) { nav { font-size: .875rem; } nav a { padding: 0 .4rem; } }
