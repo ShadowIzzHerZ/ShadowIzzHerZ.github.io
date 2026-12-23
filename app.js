@@ -35,11 +35,11 @@ function sized(canvas, wake) {
 }
 
 /* Entrances */
-const parts = $$('.shuttle .copy, .shuttle .deck, .liquid-frame, .lens .copy, .zen .copy, .policy, .dead-head .lead, .dead-facts > *, .otter .copy, .otter img, .index-head .lead, .accordion, .portrait, .about > .copy, .iss');
+const parts = $$('.shuttle .copy, .shuttle .deck, .liquid-frame, .lens .copy, .zen .copy, .policy, .dead-head .lead, .dead-facts > *, .otter .copy, .run, .index-head .lead, .accordion, .gallery, .portrait, .about > .copy, .iss');
 parts.forEach(p => { p.dataset.in = ''; });
 once(parts, e => e.classList.add('in'), .12);
 
-/* Night wipe. The night pictures load the first time someone goes for the button. */
+/* Venom takeover: the new theme shoots tendrils out of the button and floods the gaps. Going back, it is sucked in again. */
 const themeBtn = $('#theme');
 function paintTheme() {
   const dark = root.dataset.theme === 'dark';
@@ -48,55 +48,80 @@ function paintTheme() {
   $('meta[name=theme-color]').content = dark ? '#0f1a20' : '#dfe6e9';
 }
 paintTheme();
-const ready = () => {
-  const next = $$(root.dataset.theme === 'dark' ? '.layer .day' : '.layer .night');
-  return Promise.all(next.map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
-};
-themeBtn.onpointerenter = themeBtn.onfocus = () => { ready(); };
-let wiping = false;
-themeBtn.onclick = async () => {
-  if (wiping) return; wiping = true;
-  await Promise.race([ready(), new Promise(r => setTimeout(r, 900))]);
-  const r = themeBtn.getBoundingClientRect();
-  root.style.setProperty('--wx', r.left + r.width / 2 + 'px'); root.style.setProperty('--wy', r.top + r.height / 2 + 'px');
-  const go = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', root.dataset.theme); paintTheme(); };
-  if (document.startViewTransition && !calm) await document.startViewTransition(go).finished.catch(() => {}); else go();
-  wiping = false;
-};
-
-/* Exploded campus: five real layers that lift apart. The slider and the scroll both drive it. */
-(() => {
-  const box = $('#explode'), stage = $('.stage'), scrub = $('#scrub');
-  const layers = $$('.layer').map(el => ({ el, y: +el.dataset.y, tag: $('b', el) }));
-  let slide = 0, now = calm ? 0 : 1, start = 0, vh = innerHeight, fit = 1;
-  const measure = () => { vh = innerHeight; fit = Math.min(1, box.clientHeight / (stage.offsetHeight * .72)); };
-  measure();
-  const paint = () => {
-    for (const l of layers) { l.el.style.transform = `translate3d(0,${(l.y * now).toFixed(3)}%,0)`; l.tag.style.opacity = clamp(now * 2.4 - .7, 0, 1).toFixed(2); }
-    stage.style.transform = `translate3d(0,${(-3.1 * now).toFixed(3)}%,0) scale(${(1 + (fit - 1) * now).toFixed(4)})`; // step back so the taller stack still fits
+// One frame of the goo, as a path with the same commands every time so the browser can blend frames.
+function venom(ox, oy, W, H) {
+  const far = Math.max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => Math.hypot(x - ox, y - oy))), rnd = Math.random;
+  const angs = [[0, H], [0, 0], [W, H]].map(([x, y]) => Math.atan2(y - oy, x - ox)).map(a => a < -Math.PI / 2 ? a + 6.283 : a), lo = Math.min(...angs) - .1, hi = Math.max(...angs) + .1, T = 13;
+  const arms = Array.from({ length: T }, (_, i) => ({ a: lo + (hi - lo) * (i + .2 + rnd() * .6) / T, w: .03 + rnd() * .035, v: .75 + rnd() * .6, s: rnd() * 6.3 }));
+  const drops = Array.from({ length: 10 }, () => { const a = lo + (hi - lo) * rnd(), d = far * (.25 + rnd() * .6); return { x: ox + Math.cos(a) * d, y: oy + Math.sin(a) * d, d: d / far, r: 14 + rnd() * 34 }; });
+  const dirs = Array.from({ length: 170 }, (_, i) => i < 150 ? lo + (hi - lo) * i / 149 : hi + (6.283 - hi + lo) * (i - 149) / 21), f = v => v.toFixed(1);
+  return p => {
+    const body = far * 1.15 * p ** 2.3;
+    const pt = dirs.map(a => {
+      let r = body;
+      for (const m of arms) {
+        const tip = far * 1.12 * Math.min(1, (p * 1.25) ** .85 * m.v), c = m.a + Math.sin(p * 7 + m.s) * .05 * (1 - p), k = (a - c) / (m.w * (1 + p * 1.6));
+        r = Math.max(r, body + Math.max(0, tip - body) * Math.exp(-k * k));
+      }
+      r *= 1 + .03 * Math.sin(a * 23 + p * 9) * (1 - p); return [ox + Math.cos(a) * r, oy + Math.sin(a) * r];
+    });
+    const mid = (a, b) => `${f((a[0] + b[0]) / 2)} ${f((a[1] + b[1]) / 2)}`;
+    let d = `M${mid(pt.at(-1), pt[0])}`; pt.forEach((q, i) => { d += `Q${f(q[0])} ${f(q[1])} ${mid(q, pt[(i + 1) % pt.length])}`; }); d += 'Z';
+    for (const o of drops) { const r = o.r * clamp((p - o.d * .55) * 7, .01, 1), k = r * .55, { x, y } = o; d += `M${f(x - r)} ${f(y)}C${f(x - r)} ${f(y - k)} ${f(x - k)} ${f(y - r)} ${f(x)} ${f(y - r)}C${f(x + k)} ${f(y - r)} ${f(x + r)} ${f(y - k)} ${f(x + r)} ${f(y)}C${f(x + r)} ${f(y + k)} ${f(x + k)} ${f(y + r)} ${f(x)} ${f(y + r)}C${f(x - k)} ${f(y + r)} ${f(x - r)} ${f(y + k)} ${f(x - r)} ${f(y)}Z`; }
+    return `path("${d}")`;
   };
-  const goal = () => Math.max(slide, clamp((scrollY - vh * .08) / vh, 0, 1) * .8);
-  const wake = engine(stage, (t, dt) => {
-    if (!start) start = t;
-    if (!calm && t - start < 450) { paint(); return true; } // hold the pieces apart for a beat, then let them land
-    const g = goal(); now += (g - now) * ease(dt, t - start < 2200 ? 260 : 70);
-    if (Math.abs(g - now) < .0008) now = g;
-    paint(); return now !== g;
-  });
-  paint();
-  const say = () => scrub.setAttribute('aria-valuetext', slide < .1 ? 'Together' : slide > .9 ? 'Fully apart' : 'Partly apart'); say();
-  scrub.oninput = () => { slide = scrub.value / 100; say(); start = -9999; wake(); };
-  addEventListener('scroll', wake, { passive: true });
-  new ResizeObserver(() => { measure(); paint(); wake(); }).observe(box);
+}
+let turning = false;
+themeBtn.onclick = async () => {
+  if (turning) return; turning = true;
+  const dark = root.dataset.theme !== 'dark', go = () => { root.dataset.theme = dark ? 'dark' : 'light'; store.set('theme', root.dataset.theme); paintTheme(); };
+  try {
+    if (!document.startViewTransition || calm) go();
+    else {
+      const r = themeBtn.getBoundingClientRect(), shape = venom(r.left + r.width / 2, r.top + r.height / 2, innerWidth, innerHeight);
+      const frames = Array.from({ length: 31 }, (_, i) => ({ clipPath: shape(i / 30) })); if (!dark) frames.reverse();
+      root.classList.toggle('to-day', !dark); // on the way back the dark picture stays on top while it shrinks
+      const vt = document.startViewTransition(go); await vt.ready;
+      root.animate(frames, { duration: dark ? 1250 : 1000, easing: 'linear', fill: 'both', pseudoElement: `::view-transition-${dark ? 'new' : 'old'}(root)` });
+      await vt.finished;
+    }
+  } catch { if ((root.dataset.theme === 'dark') !== dark) go(); }
+  root.classList.remove('to-day'); turning = false;
+};
 
-  // Two carts drive the real route, as one compositor animation each.
-  if (calm) return;
-  const R = [[0.7999,0.5134],[0.8037,0.5169],[0.8033,0.5208],[0.8022,0.5248],[0.787,0.5296],[0.7833,0.5314],[0.7847,0.5342],[0.7787,0.5357],[0.7779,0.5339],[0.7558,0.5384],[0.7533,0.5372],[0.7509,0.5353],[0.7478,0.5361],[0.742,0.526],[0.7338,0.5062],[0.7308,0.4987],[0.729,0.4941],[0.7258,0.4888],[0.7105,0.4854],[0.6788,0.4797],[0.6781,0.4799],[0.6761,0.4801],[0.6662,0.4798],[0.6648,0.4802],[0.6633,0.48],[0.6619,0.4794],[0.6607,0.4784],[0.6598,0.4771],[0.6593,0.4758],[0.6254,0.4704],[0.5466,0.4538],[0.5373,0.4519],[0.5367,0.4537],[0.5357,0.4547],[0.5344,0.4553],[0.5336,0.4554],[0.533,0.4555],[0.5316,0.4552],[0.5304,0.4544],[0.5295,0.4532],[0.529,0.4519],[0.5294,0.4492],[0.5301,0.4482],[0.5312,0.4474],[0.5324,0.4471],[0.5297,0.4342],[0.5275,0.4243],[0.5229,0.4038],[0.515,0.3704],[0.508,0.3404],[0.4777,0.347],[0.4736,0.3476],[0.471,0.3479],[0.4688,0.3478],[0.4679,0.343],[0.4654,0.3468],[0.463,0.3487],[0.4585,0.3513],[0.4546,0.3528],[0.4512,0.3536],[0.4457,0.3545],[0.4425,0.3548],[0.4403,0.3552],[0.4385,0.3557],[0.437,0.3565],[0.4355,0.357],[0.4268,0.359],[0.3954,0.3661],[0.3948,0.3618],[0.386,0.31],[0.3607,0.3153],[0.3432,0.3188],[0.3411,0.3194],[0.3395,0.3204],[0.3383,0.3222],[0.3383,0.325],[0.3395,0.3382],[0.3325,0.3395],[0.2743,0.3522]], len = [0]; for (let i = 1; i < R.length; i++) len[i] = len[i - 1] + Math.hypot((R[i][0] - R[i - 1][0]) * 1.786, R[i][1] - R[i - 1][1]);
-  const frames = () => R.map(([x, y], i) => ({ transform: `translate(${(x * stage.offsetWidth).toFixed(1)}px,${(y * stage.offsetHeight).toFixed(1)}px)`, offset: len[i] / len.at(-1) }));
-  const runs = $$('.cart').map((c, i) => { c.style.opacity = 1; const a = c.animate(frames(), { duration: 46000, iterations: Infinity, direction: i ? 'alternate-reverse' : 'alternate' }); a.currentTime = i ? 9000 : 15000; return a; });
-  // Safari keeps percentages at the size the animation started with, so set pixels again on every resize.
-  new ResizeObserver(() => runs.forEach(a => a.effect.setKeyframes(frames()))).observe(stage);
-  new IntersectionObserver(es => runs.forEach(a => es.at(-1).isIntersecting ? a.play() : a.pause())).observe(box.offsetHeight ? box : stage);
+/* Exploded hero: Dead reckoning as six plates. It opens by itself, and the slider closes it into a phone again. */
+(() => {
+  const box = $('#explode'), scrub = $('#scrub'), say = $('#plate-say'), ps = $$('.plate-b', box), n = ps.length;
+  let t = 0, goal = 1, step = 100, thin = 0, w = 100, first = true;
+  const face = ps.map((_, i) => +(i === n - 1)); // how far each plate is turned to the reader, used on phones
+  const measure = () => {
+    const W = box.clientWidth, pad = parseFloat(getComputedStyle(box).paddingLeft); w = ps[0].offsetWidth;
+    step = Math.min(w * 1.18, (W - pad * 2 - w) / (n - 1));
+    thin = step < w * .95 ? Math.acos(clamp((step - 6) / w, .1, .9)) * 57.3 : 0; // no room side by side: all but one plate turn edge-on
+    box.classList.toggle('thin', !!thin);
+  };
+  const paint = () => {
+    const turn = i => thin ? thin + (6 - thin) * face[i] : 30, wide = ps.map((_, i) => thin ? w * Math.cos(turn(i) / 57.3) + 6 : step);
+    let left = -wide.reduce((a, b) => a + b, 0) / 2;
+    ps.forEach((p, i) => {
+      const q = clamp(t * 1.5 - (n - 1 - i) * .1, 0, 1), e = 1 - (1 - q) ** 3, x = (left + wide[i] / 2) * e + (i - (n - 1) / 2) * 5 * (1 - e); left += wide[i];
+      p.style.transform = `translate3d(${x.toFixed(1)}px,0,0) perspective(1300px) rotateY(${(16 + (turn(i) - 16) * e).toFixed(2)}deg)`;
+      p.lastChild.style.opacity = clamp(e * 3 - 2, 0, 1).toFixed(2);
+    });
+  };
+  const wake = engine(box, (_, dt) => {
+    const d = goal - t; t += clamp(d * ease(dt, first ? 420 : 90), -.05, first ? .014 * dt / 16 : .05); if (Math.abs(goal - t) < .001) t = goal;
+    if (calm) t = goal;
+    let still = true;
+    ps.forEach((p, i) => { const to = +(p.getAttribute('aria-pressed') === 'true'); face[i] += (to - face[i]) * (calm ? 1 : ease(dt, 110)); if (Math.abs(to - face[i]) < .003) face[i] = to; else still = false; });
+    paint(); if (first) scrub.value = t * 100; return t !== goal || !still;
+  });
+  const read = () => scrub.setAttribute('aria-valuetext', goal < .1 ? 'Together' : goal > .9 ? 'Fully apart' : 'Partly apart');
+  const pick = p => { ps.forEach(x => x.setAttribute('aria-pressed', x === p)); const b = document.createElement('b'); b.textContent = $('.pname', p).textContent + '.'; say.replaceChildren(b, ' ' + p.dataset.line); };
+  ps.forEach(p => { p.onclick = () => { pick(p); if (goal < .5) { first = false; goal = 1; scrub.value = 100; read(); } wake(); }; });
+  scrub.oninput = () => { first = false; goal = scrub.value / 100; read(); wake(); };
+  measure(); paint(); read(); setTimeout(wake, 700);
+  new ResizeObserver(() => { measure(); paint(); }).observe(box);
 })();
 
 /* Venom button: tendrils reach for the pointer. The filter is on only while they move. */
@@ -160,13 +185,13 @@ $$('.odo').forEach(o => {
     turn(col, +from[i]); s.append(col); o.append(s); return [col, c, s];
   });
   once([o], () => o.closest('.huge')?.classList.add('in'));
-  once([o], () => setTimeout(() => cols.forEach(([col, c, s], i) => {
+  once([o], () => setTimeout(async () => { await document.fonts?.ready; cols.forEach(([col, c, s], i) => {
     col.style.transitionDelay = i * 130 + 'ms'; turn(col, +c || 0);
-    // Close each column up to its new digit, so a 1 does not float in a wide gap.
-    const r = document.createRange(); r.selectNodeContents(col.children[+c || 0]);
-    if (c !== ' ') s.animate([{ width: s.offsetWidth + 'px' }, { width: r.getBoundingClientRect().width + 'px' }], { duration: calm ? 0 : 500, delay: calm ? 0 : 900 + i * 130, easing: EASE, fill: 'forwards' });
-    else s.animate([{ width: s.offsetWidth + 'px', opacity: 1 }, { width: 0, opacity: 0 }], { duration: calm ? 0 : 600, delay: calm ? 0 : 1100, easing: EASE, fill: 'forwards' });
-  }), calm ? 0 : 350), .6);
+    // Close each column up to its new digit, so a 1 does not float in a wide gap. In em, and free of any scale on a parent, so it always fits.
+    const em = parseFloat(getComputedStyle(s).fontSize), k = s.getBoundingClientRect().width / s.offsetWidth, r = document.createRange(); r.selectNodeContents(col.children[+c || 0]);
+    const now = s.offsetWidth / em + 'em', width = c === ' ' ? 0 : r.getBoundingClientRect().width / k / em + 'em';
+    s.animate([{ width: now, opacity: 1 }, { width, opacity: c === ' ' ? 0 : 1 }], { duration: calm ? 0 : 550, delay: calm ? 0 : 1000 + i * 130, easing: EASE, fill: 'forwards' });
+  }); }, calm ? 0 : 350), .6);
 });
 
 /* Carousel depth */
@@ -191,15 +216,36 @@ $$('.odo').forEach(o => {
   addEventListener('pointercancel', () => { x0 = null; });
 })();
 
-/* Image accordion: full-width panels sliding over each other, so only transforms move */
+/* Image accordion: panels slide over each other while each picture moves at its own speed inside its panel */
 (() => {
-  const box = $('.accordion'), ps = $$('button', box), n = ps.length;
-  const open = k => ps.forEach((p, i) => {
-    p.setAttribute('aria-expanded', i === k);
-    p.style.transform = `translateX(${((i <= k ? i * 13 : 100 - (n - i) * 13) / 74 * 100).toFixed(2)}%)`;
-  });
+  const box = $('.accordion'), ps = $$('button', box);
+  const open = k => ps.forEach((p, i) => { p.setAttribute('aria-expanded', i === k); p.classList.toggle('after', i > k); });
   open(0);
   ps.forEach((p, i) => { p.onclick = () => open(i); p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(i); }); });
+})();
+
+/* TokenOtter: one run you decide yourself. The figures are the example on tokenotter.com. */
+(() => {
+  const run = $('#run'), el = k => $('#run-' + k), COST = [0, .8, 1.9, 3.2, 4.9, 7.1, 9.3, 11.2, 13.3], MAX = 18.4;
+  const used = $('.used', run), lim = $('.lim', run), [go, stop, again] = ['.go', '.stop', '.again'].map(s => $(s, run));
+  let q = 5, a = 5, b = 5, ms = 1, p = 1;
+  const draw = () => { const i = Math.min(q | 0, 7), c = COST[i] + (COST[i + 1] - COST[i]) * (q - i); el('cost').textContent = '$' + c.toFixed(2); el('step').textContent = `Step ${Math.floor(q + .001)} of 8`; used.style.transform = `scaleX(${c / MAX})`; };
+  const state = (s, limit, say, why) => {
+    run.dataset.state = s; el('lim').textContent = `of $${limit}`; lim.style.transform = `translateX(${limit / MAX * 100}%)`; el('say').textContent = say; el('why').textContent = why;
+    go.hidden = stop.hidden = s === 'done'; again.hidden = s !== 'done'; go.disabled = stop.disabled = s === 'running';
+  };
+  const ask = () => state('paused', '10', 'Paused: it won’t fit', 'Finishing will likely cost $4.20 to $8.40 more. Confidence is medium and no loop was seen.');
+  const wake = engine(run, (_, dt) => {
+    p = calm ? 1 : Math.min(1, p + dt / ms); q = a + (b - a) * p; draw(); if (p < 1) return true;
+    if (run.dataset.state === 'running') b === 5 ? ask() : state('done', '18.40', 'Finished at $13.30', 'That is inside the range it gave you before you decided.');
+    return false;
+  });
+  const play = (from, to, time) => { a = from; b = to; ms = time; p = 0; wake(); };
+  const start = () => { state('running', '10', 'Running', 'Every call is counted as the agent works.'); play(0, 5, 3000); };
+  go.onclick = () => { state('running', '18.40', 'Running with a higher limit', 'You added $8.40, so it carries on from step 5.'); play(5, 8, 2200); };
+  stop.onclick = () => { state('done', '10', 'Stopped at $7.10', 'The work so far is saved to its own branch, so nothing is lost.'); again.focus({ preventScroll: true }); };
+  again.onclick = () => { start(); };
+  draw(); ask(); if (!calm) { q = 0; draw(); state('running', '10', 'Running', 'Every call is counted as the agent works.'); once([run], start, .45); }
 })();
 
 /* Dead reckoning replay: drag through 30 seconds without GPS. It plays once by itself. */
@@ -351,53 +397,86 @@ p=(p-.5)/1.24;gl_Position=vec4(p.x*2.,-p.y*2.,0.,1.);float l=dot(c,vec3(.33));gl
   }
 })();
 
-/* Spiral gallery, built from the list and turned by it: the row you are reading faces you */
+/* Spiral carousel. Drag, throw, arrows or keys all move one eased target; cards wrap on their own and nothing is drawn at rest. */
 const rows = $$('.row');
 const byId = Object.fromEntries(rows.map(r => [r.dataset.id, r]));
 const nameOf = id => $('h3', byId[id]).textContent;
 (() => {
-  const s = $('#spiral'), h = $('#helix'), list = $('.rows');
-  if (calm) return;
-  const cards = rows.map((r, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.className = `card t-${r.dataset.tint}`;
-    if (r.dataset.img) { const im = new Image(); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = `img/${r.dataset.img}.webp`; b.append(im); }
-    { const t = document.createElement('span'); t.textContent = $('h3', r).textContent; b.append(t); }
-    b.onclick = () => { history.replaceState(null, '', '#' + r.id); r.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-    const shade = document.createElement('i'); b.append(shade); b.shade = shade; h.append(b); return b;
-  });
-  let cur = null, tops = [], y0 = 0, total = 1, side = true, R = 200, gap = 90, vh = innerHeight, near = null, turn = 0;
+  const st = $('#wheel'), stack = $('#stack'), list = $('#layers'), pull = $('#pull'), name = $('.wheel-name'), line = $('.wheel-line'), n = rows.length;
+  const IN = JSON.parse($('#insides').textContent);
+  const src = i => `img/${rows[i].dataset.img}.webp`;
+  const pic = i => { const im = new Image(1280, 800); im.alt = ''; im.decoding = 'async'; im.draggable = false; return im; };
+  const cards = rows.map((r, i) => { const c = document.createElement('div'), sh = document.createElement('i'); c.className = 'wcard'; c.append(pic(i), sh); c.shade = sh; st.insertBefore(c, stack); return c; });
+  let loc = 0, to = 0, cur = -1, t = 0, open = 0, W = 0, H = 0, D = 0, dx = 0, dy = 0, small = false, rise = 0, tau = 130, x0 = null, l0 = 0, drag = false, trail = [];
+  const wrap = v => { v = ((v % n) + n) % n; return v > n / 2 ? v - n : v; };
+  const load = i => { const im = cards[(i % n + n) % n].firstChild; if (!im.src) im.src = src((i % n + n) % n); };
   const measure = () => {
-    vh = innerHeight; const lr = list.getBoundingClientRect(), sr = s.getBoundingClientRect(); y0 = lr.top + scrollY; total = lr.height;
-    tops = rows.map(r => r.offsetTop + r.offsetHeight / 2 + (r.offsetParent === list ? 0 : -list.offsetTop));
-    side = getComputedStyle(s).position === 'sticky'; R = Math.min(sr.width * .42, 250, (sr.width - cards[0].offsetWidth) / 2 + (side ? 40 : -10)); gap = cards[0].offsetHeight * 1.24;
-    if (!side) y0 = sr.top + scrollY;
+    D = st.clientWidth; const sh = st.clientHeight; W = cards[0].offsetWidth; H = cards[0].offsetHeight; small = D < 760;
+    dx = small ? D * .2 : W * .5 + 36 + W * .33; dy = small ? H * .81 + 18 : 44; // far enough that a neighbour never touches the front card
+    const k = small ? .6 : .62, foot = (W * .559 + H * .829) * .559 * k; rise = Math.min(100, ((small ? sh * .5 : sh) - foot - 28) / 4);
   };
-  const goal = () => {
-    if (!side) return clamp((scrollY + vh * .72 - y0) / (vh * 1.1), 0, 1) * (rows.length - 1); // on phones it turns as it passes by
-    const y = scrollY + vh / 2 - y0; let i = 0; while (i < tops.length - 1 && tops[i + 1] < y) i++;
-    return i >= tops.length - 1 ? tops.length - 1 : clamp(i + (y - tops[i]) / (tops[i + 1] - tops[i]), 0, tops.length - 1);
+  const build = i => {
+    const id = rows[i].dataset.id, parts = IN[id]; name.textContent = nameOf(id); line.textContent = $('p', rows[i]).firstChild.textContent.trim();
+    stack.replaceChildren(...parts.map(([a, , bits], k) => {
+      const s = document.createElement('div'); s.className = `sheet s${k}`;
+      if (!k) { const im = pic(i); im.src = src(i); s.append(im); } else { const b = document.createElement('b'); b.textContent = a; s.append(b, ...bits.map(x => { const u = document.createElement('span'); u.textContent = x; return u; })); }
+      return s;
+    }));
+    list.replaceChildren(...parts.map(([a, why], k) => { const l = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); l.className = `s${k}`; b.textContent = a; s.textContent = why; l.append(b, s); return l; }));
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
   };
-  const wake = engine(s, (t, dt) => {
-    const g = clamp(goal() + turn, 0, rows.length - 1); cur = cur === null ? g : cur + (g - cur) * ease(dt, 95);
-    const lim = side ? vh * .62 : 330;
+  const paint = () => {
+    const e = t * t * (3 - 2 * t);
     cards.forEach((c, i) => {
-      const k = i - cur, y = k * gap; // one card height apart on screen, so cards never cover each other
-      if (Math.abs(y) > lim) { if (c.style.visibility !== 'hidden') c.style.visibility = 'hidden'; return; }
-      const a = k * .86, z = Math.cos(a);
-      c.style.visibility = 'visible'; c.style.pointerEvents = z > .2 ? 'auto' : 'none';
-      c.style.transform = `translate3d(${(Math.sin(a) * R).toFixed(1)}px,${(y * (1100 + (1 - z) * R) / 1100).toFixed(1)}px,${((z - 1) * R).toFixed(1)}px) rotateY(${(Math.sin(a) * 34).toFixed(1)}deg)`;
-      c.shade.style.opacity = (.72 * (1 - (z + 1) / 2)).toFixed(2);
+      const k = wrap(i - loc), a = Math.abs(k), s = Math.sign(k);
+      if (a > 2.6 || (a < .5 && t > 0)) { c.style.visibility = 'hidden'; return; }
+      const m = Math.min(a, 1), far = Math.max(a - 1, 0), z = 1 - .34 * m - .08 * far;
+      c.style.visibility = 'visible'; c.style.zIndex = 20 - Math.round(a * 4);
+      c.style.transform = `translate3d(${(s * (dx * m + (small ? D * .1 : W * .52) * far)).toFixed(1)}px,${(s * (dy * m + (small ? H * .7 : 34) * far)).toFixed(1)}px,0) perspective(1200px) rotateY(${(-s * (small ? 18 : 40) * m - s * 8 * far).toFixed(2)}deg) scale(${z.toFixed(4)})`;
+      c.style.opacity = (clamp(2.6 - a, 0, 1) * (1 - e)).toFixed(3); c.shade.style.opacity = (.42 * m).toFixed(3);
     });
-    const r = side ? rows[Math.round(cur)] : null;
-    if (r !== near) { near?.classList.remove('on'); r?.classList.add('on'); near = r; }
-    return Math.abs(g - cur) > .002;
+    stack.style.visibility = t > 0 ? 'visible' : 'hidden'; list.style.visibility = t > .3 ? 'visible' : 'hidden';
+    if (t > 0) {
+      const all = stack.children, c = all.length, up = rise * 4 / (c - 1), k = 1 - (small ? .4 : .38) * e, zg = Math.min(up, 118) / (.829 * k);
+      stack.style.transform = `translate3d(${(small ? 0 : -D * .2 * e).toFixed(1)}px,${(small ? -st.clientHeight * .24 * e : 0).toFixed(1)}px,0) perspective(3000px) rotateX(${(56 * e).toFixed(2)}deg) rotateZ(${(-34 * e).toFixed(2)}deg) scale3d(${k.toFixed(4)},${k.toFixed(4)},${k.toFixed(4)})`;
+      for (let i = 0; i < c; i++) { all[i].style.transform = `translateZ(${(((c - 1) / 2 - i) * zg * e).toFixed(1)}px)`; list.children[i].style.opacity = clamp(t * 3.4 - 1.5 - i * .18, 0, 1).toFixed(2); }
+    }
+  };
+  const wake = engine(st, (_, dt) => {
+    if (!W) return false;
+    const near = ((Math.round(to) % n) + n) % n;
+    const want = near === cur ? open : 0; t += (want - t) * ease(dt, near === cur ? 85 : 45); if (Math.abs(want - t) < .002) t = want;
+    if (t < .04) { if (near !== cur && t) t = 0; loc += (to - loc) * ease(dt, drag ? 45 : tau); if (Math.abs(to - loc) < .0008) loc = to; }
+    const i = ((Math.round(loc) % n) + n) % n;
+    if (i !== cur && !t) { cur = i; open = 0; pull.value = 0; build(i); for (let k = -3; k < 4; k++) load(i + k); }
+    paint(); return loc !== to || t !== (((Math.round(to) % n) + n) % n === cur ? open : 0);
   });
-  new ResizeObserver(() => { measure(); wake(); }).observe(document.body);
-  addEventListener('scroll', wake, { passive: true });
-  let x0 = null, t0 = 0;
-  s.onpointerdown = e => { x0 = e.clientX; t0 = turn; };
-  addEventListener('pointermove', e => { if (x0 !== null) { turn = t0 - (e.clientX - x0) / 90; wake(); } }, { passive: true });
-  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (x0 !== null) { x0 = null; if (side) { turn = 0; wake(); } } });
+  const go = d => { tau = 130; to = Math.round(to) + d; wake(); };
+  $$('.wheel-ui button').forEach(b => { b.onclick = () => go(+b.dataset.dir); });
+  st.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(d); } };
+  pull.oninput = () => { open = pull.value / 100; pull.setAttribute('aria-valuetext', open < .1 ? 'Together' : open > .9 ? 'Fully apart' : 'Partly apart'); wake(); };
+  st.onpointerdown = e => { if (e.button) return; x0 = e.clientX; l0 = to; trail = [[e.timeStamp, x0]]; };
+  st.onpointermove = e => {
+    if (x0 === null) return; const d = e.clientX - x0;
+    if (!drag) { if (Math.abs(d) < 7) return; drag = true; st.setPointerCapture(e.pointerId); st.classList.add('grab'); }
+    trail.push([e.timeStamp, e.clientX]); while (e.timeStamp - trail[0][0] > 150 && trail.length > 2) trail.shift();
+    to = l0 - d / (small ? D * .55 : dx); wake();
+  };
+  const end = e => {
+    if (x0 === null) return; const d = e.clientX - x0; x0 = null; st.classList.remove('grab');
+    if (drag) { // land where the throw would have carried it
+      drag = false; const [ta, xa] = trail[0], v = e.timeStamp - ta > 8 && e.timeStamp - trail.at(-1)[0] < 90 ? (e.clientX - xa) / (e.timeStamp - ta) : 0;
+      let land = Math.round(to - clamp(v * 260 / (small ? D * .55 : dx), -3, 3)); if (land === l0 && Math.abs(d) > 45) land -= Math.sign(d);
+      to = land; tau = 170; wake(); return;
+    }
+    if (e.type !== 'pointerup') return;
+    const r = st.getBoundingClientRect(), x = e.clientX - r.left - D / 2, y = e.clientY - r.top - r.height / 2;
+    if (open || Math.abs(x) < W / 2 && Math.abs(y) < H / 2) { open = open ? 0 : 1; pull.value = open * 100; wake(); } else go(small ? Math.sign(y) : Math.sign(x));
+  };
+  st.onpointerup = st.onpointercancel = end;
+  const io = new IntersectionObserver(es => { if (!es.at(-1).isIntersecting) return; io.disconnect(); for (let k = -3; k < 4; k++) load(k); }, { rootMargin: '900px' }); io.observe(st);
+  measure(); cur = 0; build(0); paint();
+  new ResizeObserver(() => { measure(); paint(); wake(); }).observe(st);
 })();
 
 /* Toast stack */
@@ -557,16 +636,16 @@ rows.forEach(r => {
   s = sized(el, () => { sheet = null; cells.forEach(q => { q[6] = -1; }); last = 0; wake(); });
 })();
 
-/* Tether explosion: tags hang off the button on springs. Snap it and they drop, then reel back in, then rest. */
+/* Tether: tags hang off the button on springs. Snap the ropes and each tag falls straight down, lands on whatever is below it, lies there, then is reeled back in. */
 (() => {
   const st = $('.tether-stage'), cv = $('canvas', st), g = cv.getContext('2d'), core = $('.core', st);
-  const n = $$('li', st).map((el, i, a) => ({ el, i, a: i / a.length * 6.283, x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0 }));
-  let pick = n[0], cut = 0, held = null, set = false, left = 0, s;
-  const STEP = 1000 / 120;
+  const n = $$('li', st).map((el, i, a) => ({ el, i, a: i / a.length * 6.283, x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0, tilt: 0, lean: 0, wait: 0, floor: 0, lx: 0, cx: 0, cy: 0 }));
+  let pick = n[0], cut = 0, held = null, set = false, left = 0, top = 0, s;
+  const STEP = 1000 / 120, DOWN = 2300, REEL = 1000; // how long the tags lie on the floor, and how long the ropes take to pull them back
   const home = o => [o.hx, o.hy];
-  const place = () => { // start on a ring (on phones two columns, with a free row for the button), then nudge apart until no tag touches another or the button
-    const wide = s.w >= 560, all = [...n, { hx: 0, hy: 0, w: core.offsetWidth, h: core.offsetHeight, fixed: true }];
-    n.forEach(o => { [o.hx, o.hy] = wide ? [Math.cos(o.a) * s.w * (o.i % 2 ? .27 : .4), Math.sin(o.a) * s.h * (o.i % 2 ? .3 : .42)] : [(o.i % 2 ? 1 : -1) * s.w * .24, [-1, -.75, -.5, -.25, .33, .66, 1][o.i >> 1] * s.h * .43]; });
+  const place = () => { // start on a ring (on phones two columns hanging under the button), then nudge apart until no tag touches another or the button
+    top = core.offsetTop - s.h / 2; const wide = s.w >= 560, all = [...n, { hx: 0, hy: top, w: core.offsetWidth, h: core.offsetHeight, fixed: true }];
+    n.forEach(o => { [o.hx, o.hy] = wide ? [Math.cos(o.a) * s.w * (o.i % 2 ? .27 : .4), Math.sin(o.a) * s.h * (o.i % 2 ? .3 : .42)] : [(o.i % 2 ? 1 : -1) * s.w * .24, top + 82 + (o.i >> 1) * 53]; });
     for (let r = 0; r < 400; r++) all.forEach((p, i) => all.forEach((q, j) => {
       if (j <= i) return; const dx = q.hx - p.hx, dy = q.hy - p.hy, ox = (p.w + q.w) / 2 + 14 - Math.abs(dx), oy = (p.h + q.h) / 2 + 12 - Math.abs(dy); if (ox <= 0 || oy <= 0) return;
       const ax = ox < oy ? 'hx' : 'hy', d = Math.min(ox, oy) / 2 * (Math.sign(ax === 'hx' ? dx : dy) || 1); if (!p.fixed) p[ax] -= d; if (!q.fixed) q[ax] += d;
@@ -579,35 +658,39 @@ rows.forEach(r => {
   };
   const wake = engine(st, (t, dt) => {
     if (!s.w) return false;
-    const { d, w, h } = s, loose = !!cut && t - cut < 1500, back = clamp((t - cut - 1500) / 900, 0, 1);
+    const { d, w, h } = s, loose = !!cut && t - cut < DOWN, back = clamp((t - cut - DOWN) / REEL, 0, 1);
     if (!set) seat();
-    let busy = !!held || !!cut && t - cut < 2500;
+    let busy = !!held || !!cut && t - cut < DOWN + REEL + 100;
     for (left = Math.min(left + dt, 60); left >= STEP; left -= STEP) for (const o of n) {
       if (o === held) continue;
       const [hx, hy] = home(o);
-      if (loose) o.vy += .14; else { const k = (cut ? .004 + .03 * back : .03) / 3.6; o.vx += (hx - o.x) * k; o.vy += (hy - o.y) * k; }
-      const f = loose ? .9925 : .927; o.vx *= f; o.vy *= f; o.x += o.vx; o.y += o.vy;
+      if (loose) { // gravity only
+        if (t - cut < o.wait) continue;
+        o.vy += .11; o.y += o.vy; const f = clamp((o.y - o.cy) / (o.floor - o.cy || 1) * 1.3, 0, 1); o.x = o.cx + (o.lx - o.cx) * f * f * (3 - 2 * f); o.tilt += (o.lean - o.tilt) * .02;
+        if (o.y >= o.floor) { o.y = o.floor; o.vy = o.vy > 1.6 ? o.vy * -.24 : 0; o.lean = 0; o.tilt *= .8; }
+        continue;
+      }
+      { const k = (cut ? .004 + .03 * back : .03) / 3.6; o.vx += (hx - o.x) * k; o.vy += (hy - o.y) * k; }
+      o.tilt *= .95; const f = .927; o.vx *= f; o.vy *= f; o.x += o.vx; o.y += o.vy;
       const bx = w / 2 - o.w / 2, by = h / 2 - o.h / 2;
       if (Math.abs(o.x) > bx) { o.x = Math.sign(o.x) * bx; o.vx *= -.7; }
       if (Math.abs(o.y) > by) { o.y = Math.sign(o.y) * by; o.vy *= -.55; }
     }
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); const ink = root.dataset.theme === 'dark' ? '#ffe3b4' : '#24170a'; g.lineCap = 'round';
-    const X = w / 2, Y = h / 2;
+    const X = w / 2, Y = h / 2, C = Y + top;
     for (const o of n) {
       const [hx, hy] = home(o); if (Math.abs(hx - o.x) + Math.abs(hy - o.y) + Math.abs(o.vx) + Math.abs(o.vy) > .15) busy = true;
-      o.el.style.transform = `translate3d(${(X + o.x - o.w / 2).toFixed(1)}px,${(Y + o.y - o.h / 2).toFixed(1)}px,0) rotate(${clamp(o.vx * 1.4, -24, 24).toFixed(1)}deg)`;
-      const len = Math.hypot(o.x, o.y), sag = clamp(90 - len * .16, 0, 70);
+      o.el.style.transform = `translate3d(${(X + o.x - o.w / 2).toFixed(1)}px,${(Y + o.y - o.h / 2).toFixed(1)}px,0) rotate(${(o.tilt + clamp(o.vx * 1.4, -24, 24)).toFixed(1)}deg)`;
+      const len = Math.hypot(o.x, o.y - top), sag = clamp(90 - len * .16, 0, 70);
       g.strokeStyle = o === pick ? '#fff' : ink; g.lineWidth = o === pick ? 7 : clamp(5 - len * .008, 2, 5); g.beginPath();
-      if (loose) { // two frayed ends curling away from the break
-        const q = clamp((t - cut) / 420, 0, 1), a = .5 * (1 - q), c = Math.sin(t * .02 + o.i) * 14 * q;
-        g.moveTo(X, Y); g.quadraticCurveTo(X + o.x * a * .5 + c, Y + o.y * a * .5 - c, X + o.x * a, Y + o.y * a);
-        g.moveTo(X + o.x, Y + o.y); g.quadraticCurveTo(X + o.x * (1 - a * .5) - c, Y + o.y * (1 - a * .5) + c, X + o.x * (1 - a), Y + o.y * (1 - a));
-      } else if (cut && back < .35) { g.moveTo(X, Y); g.lineTo(X + o.x * back / .35, Y + o.y * back / .35); }
-      else { g.moveTo(X, Y); g.quadraticCurveTo(X + o.x / 2, Y + o.y / 2 + sag, X + o.x, Y + o.y); }
+      if (loose) { // the cut rope goes limp: one half hangs from the button, the other trails the tag
+        const q = clamp((t - cut) / 480, 0, 1), e = q * q, c = Math.sin(t * .006 + o.i) * 6 * (1 - clamp((t - cut) / 1600, 0, 1)), n1 = 46 + o.i % 5 * 9;
+        g.lineWidth = 3; g.moveTo(X, C); g.quadraticCurveTo(X + o.cx * .3 * (1 - e) + c, C + 30, X + o.cx * .5 * (1 - e) + (o.i - 6.5) * 5 * e + c, C + (o.cy - top) * .5 * (1 - e) + n1 * e);
+        g.moveTo(X + o.x, Y + o.y); g.lineTo(X + o.x - o.cx * .4 * (1 - e), Y + o.y - (o.cy - top) * .4 * (1 - e));
+      } else if (cut && back < .35) { g.moveTo(X, C); g.lineTo(X + o.x * back / .35, C + (o.y - top) * back / .35); }
+      else { g.moveTo(X, C); g.quadraticCurveTo(X + o.x / 2, (C + Y + o.y) / 2 + sag, X + o.x, Y + o.y); }
       g.stroke();
     }
-    const b = (t - cut) / 600;
-    if (cut && b < 1 && b >= 0) { g.lineWidth = 22 * (1 - b); g.strokeStyle = '#fff'; g.beginPath(); g.arc(X, Y, 66 + b * w * .5, 0, 6.283); g.stroke(); }
     return busy;
   });
   s = sized(cv, () => { set = false; seat(); wake(); }); seat(); document.fonts?.ready.then(() => { seat(); wake(); });
@@ -621,11 +704,22 @@ rows.forEach(r => {
   show(pick);
   core.onclick = () => {
     if (calm) return;
-    cut = performance.now();
-    n.forEach(o => { const d = Math.hypot(o.x, o.y) || 1, v = 13 + Math.random() * 11; o.vx += o.x / d * v; o.vy += o.y / d * v - 3; }); wake();
+    const now = performance.now(); if (cut && now - cut < DOWN + REEL) return;
+    // Lowest tag first. Each one takes the lowest free spot close to where it hangs, clear of the button and of tags already down.
+    const down = [{ x: 0, y: top, w: core.offsetWidth + 12, h: core.offsetHeight + 12 }];
+    [...n].sort((p, q) => q.y - p.y).forEach((o, i) => {
+      const side = (s.w - o.w) / 2; let best = -1e9; o.cx = o.x; o.cy = o.y; o.lx = o.x; o.floor = o.y;
+      for (let x = -side; x <= side; x += 5) {
+        let y = s.h / 2 - o.h / 2 - 4;
+        for (const d of down) if (d.y > o.y - 4 && Math.abs(d.x - x) < (d.w + o.w) / 2 + 6) y = Math.min(y, d.y - (d.h + o.h) / 2 - 6);
+        const score = y - Math.abs(x - o.x) * .3; if (y >= o.y && score > best) { best = score; o.lx = x; o.floor = y; }
+      }
+      o.wait = i * 22; o.lean = (o.i % 2 ? 1 : -1) * (3 + o.i % 4); o.vx = o.vy = 0; down.push({ x: o.lx, y: o.floor, w: o.w, h: o.h });
+    });
+    cut = now; held = null; left = 0; wake();
   };
   n.forEach(o => {
-    o.el.onpointerenter = e => { if (e.pointerType === 'mouse' && !held && o !== pick && !(cut && performance.now() - cut < 2600)) show(o); };
+    o.el.onpointerenter = e => { if (e.pointerType === 'mouse' && !held && o !== pick && !(cut && performance.now() - cut < DOWN + REEL + 200)) show(o); };
     o.el.addEventListener('focusin', () => { if (o !== pick) show(o); });
     o.el.onpointerdown = e => { if (o !== pick) show(o); o.el.setPointerCapture(e.pointerId); held = o; wake(); };
     o.el.onpointermove = e => { if (held !== o) return; const r = st.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; o.vx = (x - o.x) * .3; o.vy = (y - o.y) * .3; o.x = x; o.y = y; wake(); };
