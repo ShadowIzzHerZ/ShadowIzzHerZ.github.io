@@ -209,7 +209,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .row.drag .swipe-save, .row.openx .swipe-save { visibility: visible; }
 /* Spiral carousel */
 .gallery { grid-column: 1 / -1; margin: clamp(3rem, 5vw, 4.5rem) 0 clamp(3rem, 5vw, 4.5rem); }
-.wheel { --cw: min(50vw, 46rem, 92svh); position: relative; height: calc(var(--cw) / 1.6 + 8.5rem); margin: 0 calc(var(--pad) * -1); overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .wheel.grab { cursor: grabbing; }
+.wheel { isolation: isolate; --cw: min(50vw, 46rem, 92svh); position: relative; height: calc(var(--cw) / 1.6 + 8.5rem); margin: 0 calc(var(--pad) * -1); overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .wheel.grab { cursor: grabbing; }
 .wheel:focus-visible { outline-offset: -6px; }
 .wcard, .stack { position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 1.6; margin: calc(var(--cw) / -3.2) 0 0 calc(var(--cw) / -2); }
 .wcard { border-radius: 16px; overflow: hidden; background: var(--sink); will-change: transform; visibility: hidden; } .wcard img, .sheet img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
