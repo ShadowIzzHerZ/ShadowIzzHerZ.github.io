@@ -318,8 +318,7 @@ footer .copy { max-width: none; } footer .link + .link { margin-left: 1.6rem; }
   .sheet span { display: none; } .sheet b { font-size: calc(var(--cw) * .1); } .sheet { padding: .7rem .9rem; gap: .35rem; border-radius: 10px; } .wcard { border-radius: 12px; }
   .meter { height: 2.6rem; } .run-acts button { flex: 1 1 9rem; padding: 0 .9rem; } .decide > div:first-child { min-height: 7.8rem; }
   .shortlist { grid-template-columns: minmax(0, 1fr); }
-  .fan { height: 12rem; } .fan b { margin: 0 auto; } .fan[aria-expanded=true] .av { transform: translate(calc(var(--c) * 6.4rem), calc(var(--r) * 5.9rem)); }
-  .av { --c: var(--i); --r: 0; } .av:nth-child(4) { --c: 0; --r: 1; } .av:nth-child(5) { --c: 1; --r: 1; }
+  .fan[aria-expanded=true] .av { transform: translateX(calc(var(--i) * min(5.35rem, (100vw - 6.6rem) / 3))); } .av em { font-size: min(.9rem, 3.85vw); } /* four in one row */
   .tether-stage { height: 38rem; } .core { padding: 0 1rem; font-size: .95rem; } .tether li button { font-size: calc(.9rem + var(--n) * .07rem); min-height: 2.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
